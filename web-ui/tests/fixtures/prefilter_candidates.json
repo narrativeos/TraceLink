@@ -1,0 +1,290 @@
+{
+  "//": "预筛候选集构建（candidateSet.js ↔ alignment/candidates/build.rs）的跨语言契约真值。WP-09（B1 第三处双实现）。前端 src/utils/candidateSet.js 是**仅评测可达**的克隆件（tests/test-reachability.mjs 把它列为『仅工具可达』：应用跑的是 Rust 那份），它一旦与生产语义分叉，scripts/eval/run.mjs 的召回率就描述了一个不存在于产品里的预筛器。本文件两侧各自读取：Rust 侧 alignment/candidates/build.rs 的 contract_* 测试、JS 侧 tests/test-prefilter-contract.mjs；生产侧对同一批 golden 用例的召回门禁在 src-tauri/tests/golden_prefilter.rs。",
+  "//canonical": "口径以 **Rust（生产实现）为准**：① 四路候选 = concept_matched ∪ keyword ∪ vector ∪ concept，按此插入序取并集去重；② 排序 = fused_confidence 降序（稳定排序 ⇒ 同分保持插入序），fused_confidence(concept_matched, concept_score, keyword_hit, vector_hit)：concept_matched 直接 1.0；否则 base = max(concept_score, keyword?0.4, vector?0.3)，命中路数 ≥2 再 +0.1，封顶 1.0；③ 四路皆空 → 回退**全量** test_items（保持输入序）且 fallback=true；④ 排序后截断到 MAX_CANDIDATES_PER_CALL=12，dropped 记被截掉的数量；⑤ item_source 的键是『clause_id#item_id』，值固定五键 {concept_matched,keyword,vector,concept,fused_confidence}，且**按命中来源全量记录**（含被 ④ 截断的项）；⑥ candidate_source 六键 {concept_matched,keyword,vector,concept,fallback,dropped} 为各路命中数。",
+  "//input_boundary": "conceptMatchedIds 是**输入**：生产侧由 test_item.rs 的 from_clause/from_item 归一 + concept_matched_pairs 推导（507 行，前端不复刻，见 REMEDIATION_PLAN §3.1 WP-09c 记录）。因此评测只喂显式列表，golden 评测里恒为空 ⇒ 评测度量的是三路候选 + P6 排序，P6 第一信号的召回由 Rust 侧 golden 门禁覆盖。",
+  "max_candidates_per_call": 12,
+  "//max_candidates_per_call": "候选上限只写在本文件里一份：Rust 的 MAX_CANDIDATES_PER_CALL 与 JS 的 MAX_CANDIDATES_PER_CALL 各自与此比对。改上限必须同时改这份真值和两侧实现，否则改常量的那侧红。",
+  "max_candidates_per_call": 12,
+  "norm": [
+    { "input": "ＡＢＣ 主变", "expect": "abc主变" },
+    { "input": "110kV／750kV", "expect": "110kv/750kv" },
+    { "input": "绕 组\t绝 缘", "expect": "绕组绝缘" },
+    { "input": "  直流电阻  ", "expect": "直流电阻" },
+    { "input": "Ａ　Ｂ", "expect": "ab" },
+    { "input": "", "expect": "" },
+    { "input": "Ｈ２ＳＯ₄", "expect": "h2so₄" }
+  ],
+  "clause_keywords": [
+    {
+      "name": "title_and_keywords_dedup",
+      "clause": { "clause_id": "1.1", "title": "绕组绝缘电阻", "keywords": ["绝缘电阻", "绕组"] },
+      "expect": ["绝缘电阻", "绕组", "绕组绝缘电阻"]
+    },
+    {
+      "name": "test_requirement_name_and_aliases",
+      "clause": {
+        "clause_id": "1.2",
+        "title": "油试验",
+        "keywords": [],
+        "test_requirement": { "item_name": "绝缘试验", "item_aliases": ["介损", "介损"], "keywords": [""] }
+      },
+      "expect": ["油试验", "绝缘试验", "介损"]
+    },
+    {
+      "name": "fullwidth_case_and_whitespace_normalized",
+      "clause": { "clause_id": "1.3", "title": "ＵＰ time", "keywords": ["ＵＰ Time"] },
+      "expect": ["uptime"]
+    },
+    {
+      "name": "all_blank_gives_empty",
+      "clause": { "clause_id": "1.4", "title": "", "keywords": ["", "  "] },
+      "expect": []
+    }
+  ],
+  "cases": [
+    {
+      "name": "keyword_hit_only",
+      "concepts": [],
+      "relations": [],
+      "clauseOnto": [],
+      "itemOnto": [],
+      "clause": {
+        "clause_id": "1.1",
+        "title": "绕组绝缘电阻测量",
+        "keywords": ["绝缘电阻"],
+        "test_requirement": { "item_name": "绝缘电阻", "item_aliases": ["吸收比"], "keywords": [] }
+      },
+      "testItems": [
+        { "item_id": "i1", "name": "绝缘电阻、吸收比", "test_method": "2500V兆欧表" },
+        { "item_id": "i2", "name": "直流电阻", "test_method": "双臂电桥" }
+      ],
+      "vectorHitIds": [],
+      "conceptMatchedIds": [],
+      "expect": {
+        "candidateIds": ["i1"],
+        "candidateSource": {
+          "concept_matched": 0,
+          "keyword": 1,
+          "vector": 0,
+          "concept": 0,
+          "fallback": false,
+          "dropped": 0
+        },
+        "itemSource": {
+          "1.1#i1": {
+            "concept_matched": false,
+            "keyword": true,
+            "vector": false,
+            "concept": false,
+            "fused_confidence": 0.4
+          }
+        }
+      }
+    },
+    {
+      "name": "short_item_name_does_not_reverse_match",
+      "concepts": [],
+      "relations": [],
+      "clauseOnto": [],
+      "itemOnto": [],
+      "clause": { "clause_id": "1.6", "title": "绝缘油击穿电压", "keywords": ["击穿电压"] },
+      "testItems": [
+        { "item_id": "i1", "name": "电压", "test_method": "" },
+        { "item_id": "i2", "name": "击穿电压试验", "test_method": "" }
+      ],
+      "vectorHitIds": [],
+      "conceptMatchedIds": [],
+      "expect": {
+        "candidateIds": ["i2"],
+        "candidateSource": {
+          "concept_matched": 0,
+          "keyword": 1,
+          "vector": 0,
+          "concept": 0,
+          "fallback": false,
+          "dropped": 0
+        },
+        "itemSource": {
+          "1.6#i2": {
+            "concept_matched": false,
+            "keyword": true,
+            "vector": false,
+            "concept": false,
+            "fused_confidence": 0.4
+          }
+        }
+      }
+    },
+    {
+      "name": "concept_matched_is_first_signal_and_sorts_first",
+      "concepts": [],
+      "relations": [],
+      "clauseOnto": [],
+      "itemOnto": [],
+      "clause": { "clause_id": "1.2", "title": "油箱渗漏检查", "keywords": ["渗漏"] },
+      "testItems": [
+        { "item_id": "i1", "name": "渗漏检查", "test_method": "油压试验" },
+        { "item_id": "i2", "name": "密封试验", "test_method": "气压试验" }
+      ],
+      "vectorHitIds": [],
+      "conceptMatchedIds": ["i2"],
+      "expect": {
+        "candidateIds": ["i2", "i1"],
+        "candidateSource": {
+          "concept_matched": 1,
+          "keyword": 1,
+          "vector": 0,
+          "concept": 0,
+          "fallback": false,
+          "dropped": 0
+        },
+        "itemSource": {
+          "1.2#i1": {
+            "concept_matched": false,
+            "keyword": true,
+            "vector": false,
+            "concept": false,
+            "fused_confidence": 0.4
+          },
+          "1.2#i2": {
+            "concept_matched": true,
+            "keyword": false,
+            "vector": false,
+            "concept": false,
+            "fused_confidence": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "multi_signal_boost_vs_ancestor_score",
+      "concepts": [
+        { "id": "c-变压器", "name": "变压器", "aliases": "[]", "parentId": null, "kind": "equipment" },
+        {
+          "id": "c-油浸式变压器",
+          "name": "油浸式变压器",
+          "aliases": "[]",
+          "parentId": "c-变压器",
+          "kind": "equipment"
+        }
+      ],
+      "relations": [],
+      "clauseOnto": [{ "clauseId": "1.3", "conceptId": "c-变压器" }],
+      "itemOnto": [{ "itemId": "i3", "conceptId": "c-油浸式变压器" }],
+      "clause": { "clause_id": "1.3", "title": "绕组直流电阻", "keywords": ["直流电阻"] },
+      "testItems": [
+        { "item_id": "i1", "name": "直流电阻测量", "test_method": "双臂电桥" },
+        { "item_id": "i2", "name": "变比测量", "test_method": "变比电桥" },
+        { "item_id": "i3", "name": "绝缘电阻测量", "test_method": "兆欧表" }
+      ],
+      "vectorHitIds": ["i1"],
+      "conceptMatchedIds": [],
+      "expect": {
+        "candidateIds": ["i3", "i1"],
+        "candidateSource": {
+          "concept_matched": 0,
+          "keyword": 1,
+          "vector": 1,
+          "concept": 1,
+          "fallback": false,
+          "dropped": 0
+        },
+        "itemSource": {
+          "1.3#i1": {
+            "concept_matched": false,
+            "keyword": true,
+            "vector": true,
+            "concept": false,
+            "fused_confidence": 0.5
+          },
+          "1.3#i3": {
+            "concept_matched": false,
+            "keyword": false,
+            "vector": false,
+            "concept": true,
+            "fused_confidence": 0.8
+          }
+        }
+      }
+    },
+    {
+      "name": "no_signal_falls_back_to_all_items",
+      "concepts": [],
+      "relations": [],
+      "clauseOnto": [],
+      "itemOnto": [],
+      "clause": { "clause_id": "1.4", "title": "出厂资料核查", "keywords": ["资料"] },
+      "testItems": [
+        { "item_id": "i1", "name": "合格证", "test_method": "" },
+        { "item_id": "i2", "name": "试验记录", "test_method": "" }
+      ],
+      "vectorHitIds": [],
+      "conceptMatchedIds": [],
+      "expect": {
+        "candidateIds": ["i1", "i2"],
+        "candidateSource": {
+          "concept_matched": 0,
+          "keyword": 0,
+          "vector": 0,
+          "concept": 0,
+          "fallback": true,
+          "dropped": 0
+        },
+        "itemSource": {}
+      }
+    },
+    {
+      "name": "truncates_after_sorting_and_keeps_source_of_dropped",
+      "concepts": [],
+      "relations": [],
+      "clauseOnto": [],
+      "itemOnto": [],
+      "clause": { "clause_id": "1.5", "title": "出厂试验项目", "keywords": ["项目"] },
+      "testItems": [
+        { "item_id": "t01", "name": "项目01", "test_method": "" },
+        { "item_id": "t02", "name": "项目02", "test_method": "" },
+        { "item_id": "t03", "name": "项目03", "test_method": "" },
+        { "item_id": "t04", "name": "项目04", "test_method": "" },
+        { "item_id": "t05", "name": "项目05", "test_method": "" },
+        { "item_id": "t06", "name": "项目06", "test_method": "" },
+        { "item_id": "t07", "name": "项目07", "test_method": "" },
+        { "item_id": "t08", "name": "项目08", "test_method": "" },
+        { "item_id": "t09", "name": "项目09", "test_method": "" },
+        { "item_id": "t10", "name": "项目10", "test_method": "" },
+        { "item_id": "t11", "name": "项目11", "test_method": "" },
+        { "item_id": "t12", "name": "项目12", "test_method": "" },
+        { "item_id": "t13", "name": "项目13", "test_method": "" },
+        { "item_id": "t14", "name": "项目14", "test_method": "" }
+      ],
+      "vectorHitIds": [],
+      "conceptMatchedIds": [],
+      "expect": {
+        "candidateIds": ["t01", "t02", "t03", "t04", "t05", "t06", "t07", "t08", "t09", "t10", "t11", "t12"],
+        "candidateSource": {
+          "concept_matched": 0,
+          "keyword": 14,
+          "vector": 0,
+          "concept": 0,
+          "fallback": false,
+          "dropped": 2
+        },
+        "itemSource": {
+          "1.5#t01": { "concept_matched": false, "keyword": true, "vector": false, "concept": false, "fused_confidence": 0.4 },
+          "1.5#t02": { "concept_matched": false, "keyword": true, "vector": false, "concept": false, "fused_confidence": 0.4 },
+          "1.5#t03": { "concept_matched": false, "keyword": true, "vector": false, "concept": false, "fused_confidence": 0.4 },
+          "1.5#t04": { "concept_matched": false, "keyword": true, "vector": false, "concept": false, "fused_confidence": 0.4 },
+          "1.5#t05": { "concept_matched": false, "keyword": true, "vector": false, "concept": false, "fused_confidence": 0.4 },
+          "1.5#t06": { "concept_matched": false, "keyword": true, "vector": false, "concept": false, "fused_confidence": 0.4 },
+          "1.5#t07": { "concept_matched": false, "keyword": true, "vector": false, "concept": false, "fused_confidence": 0.4 },
+          "1.5#t08": { "concept_matched": false, "keyword": true, "vector": false, "concept": false, "fused_confidence": 0.4 },
+          "1.5#t09": { "concept_matched": false, "keyword": true, "vector": false, "concept": false, "fused_confidence": 0.4 },
+          "1.5#t10": { "concept_matched": false, "keyword": true, "vector": false, "concept": false, "fused_confidence": 0.4 },
+          "1.5#t11": { "concept_matched": false, "keyword": true, "vector": false, "concept": false, "fused_confidence": 0.4 },
+          "1.5#t12": { "concept_matched": false, "keyword": true, "vector": false, "concept": false, "fused_confidence": 0.4 },
+          "1.5#t13": { "concept_matched": false, "keyword": true, "vector": false, "concept": false, "fused_confidence": 0.4 },
+          "1.5#t14": { "concept_matched": false, "keyword": true, "vector": false, "concept": false, "fused_confidence": 0.4 }
+        }
+      }
+    }
+  ]
+}

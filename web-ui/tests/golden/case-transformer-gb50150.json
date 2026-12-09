@@ -1,0 +1,77 @@
+{
+  "id": "case-transformer-gb50150",
+  "description": "变压器交接试验报告 vs GB50150（精简 golden）：章节门控 / 概念中介 / 引用链回归",
+  "standard": {
+    "standard_id": "STD-GOLDEN-1",
+    "standard_no": "GB 50150-GOLDEN",
+    "standard_name": "电气装置安装工程 电气设备交接试验标准（golden）",
+    "clauses": [
+      { "clause_id": "1.0.1", "chapter_id": "1", "chapter_title": "1 总则", "title": "总则", "is_testable_item": false, "requirement_type": "optional" },
+      { "clause_id": "15.0.1", "chapter_id": "15", "chapter_title": "15 变压器", "title": "变压器试验总则", "is_testable_item": false, "requirement_type": "optional" },
+      { "clause_id": "15.0.2", "chapter_id": "15", "chapter_title": "15 变压器", "title": "变压器油试验", "is_testable_item": true, "requirement_type": "mandatory" },
+      { "clause_id": "15.0.4", "chapter_id": "15", "chapter_title": "15 变压器", "title": "绝缘电阻", "is_testable_item": true, "requirement_type": "mandatory" },
+      { "clause_id": "15.0.16", "chapter_id": "15", "chapter_title": "15 变压器", "title": "绕组直流电阻", "is_testable_item": true, "requirement_type": "mandatory" },
+      { "clause_id": "8.0.15", "chapter_id": "8", "chapter_title": "8 绝缘油", "title": "绝缘油试验", "is_testable_item": true, "requirement_type": "mandatory" },
+      { "clause_id": "10.0.1", "chapter_id": "10", "chapter_title": "10 互感器", "title": "互感器试验", "is_testable_item": true, "requirement_type": "mandatory" },
+      { "clause_id": "18.0.1", "chapter_id": "18", "chapter_title": "18 电力电缆", "title": "电缆耐压", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [
+      { "chapterId": "15", "title": "变压器", "scope": "本章适用于油浸式变压器", "scopeSource": "declared", "concepts": [{ "conceptId": "c-油浸式" }] },
+      { "chapterId": "10", "title": "互感器", "scope": "本章适用于互感器", "scopeSource": "declared", "concepts": [{ "conceptId": "c-互感器" }] },
+      { "chapterId": "18", "title": "电力电缆", "scope": "本章适用于电力电缆", "scopeSource": "declared", "concepts": [] },
+      { "chapterId": "8", "title": "绝缘油", "scope": null, "scopeSource": "inherited", "concepts": [] }
+    ],
+    "clauseOnto": [
+      { "clauseId": "15.0.2", "conceptId": "c-绝缘油", "conceptName": "绝缘油" },
+      { "clauseId": "15.0.4", "conceptId": "c-绝缘电阻", "conceptName": "绝缘电阻" },
+      { "clauseId": "15.0.16", "conceptId": "c-直流电阻", "conceptName": "直流电阻" },
+      { "clauseId": "8.0.15", "conceptId": "c-绝缘油", "conceptName": "绝缘油" }
+    ],
+    "clauseRefs": [
+      { "fromClauseId": "15.0.2", "toClauseId": "8.0.15", "relation": "references" }
+    ]
+  },
+  "report": {
+    "report_id": "R-GOLDEN-1",
+    "subject": { "适用对象": ["主变"] },
+    "ontologyEntries": [{ "conceptId": "c-变压器", "propertyId": null }],
+    "itemOnto": [
+      { "itemId": "i1", "conceptId": "c-绝缘电阻", "conceptName": "绝缘电阻" },
+      { "itemId": "i2", "conceptId": "c-直流电阻", "conceptName": "直流电阻" },
+      { "itemId": "i3", "conceptId": "c-绝缘油", "conceptName": "绝缘油" }
+    ],
+    "test_items": [
+      { "item_id": "i1", "name": "绝缘电阻测量", "test_method": "2500V 兆欧表" },
+      { "item_id": "i2", "name": "直流电阻测试", "test_method": "直流电桥" },
+      { "item_id": "i3", "name": "油中溶解气体", "test_method": "气相色谱" }
+    ]
+  },
+  "snapshot": {
+    "concepts": [
+      { "id": "c-变压器", "name": "变压器", "parentId": null },
+      { "id": "c-油浸式", "name": "油浸式变压器", "parentId": "c-变压器" },
+      { "id": "c-互感器", "name": "互感器", "parentId": null },
+      { "id": "c-绝缘电阻", "name": "绝缘电阻", "parentId": null },
+      { "id": "c-直流电阻", "name": "直流电阻", "parentId": null },
+      { "id": "c-绝缘油", "name": "绝缘油", "parentId": null }
+    ],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": ["10", "18"],
+    "excluded_dimensions": { "10": "concept", "18": "equipment" },
+    "concept_candidates": {
+      "15.0.2": ["i3"],
+      "15.0.4": ["i1"],
+      "15.0.16": ["i2"],
+      "8.0.15": ["i3"]
+    },
+    "assumed_matched": ["15.0.2", "15.0.4", "15.0.16"],
+    "covered_clauses": { "8.0.15": "15.0.2" },
+    "mappings": {
+      "15.0.2": "i3",
+      "15.0.4": "i1",
+      "15.0.16": "i2"
+    }
+  }
+}

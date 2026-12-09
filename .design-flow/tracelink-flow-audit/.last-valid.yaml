@@ -1,0 +1,277 @@
+version: 1
+title: TraceLink · 全流程审计
+subtitle: Tauri 桌面应用 · 按代码现状绘制（App.jsx L266-448）· 屏幕编号即代码证据
+viewport: { width: 1440, height: 900 }
+style: |
+  <style>
+    body { margin: 0; font: 13px/1.5 system-ui, "PingFang SC", sans-serif; color: #1c1e21; background: #f6f7f8; }
+    .win { display: flex; flex-direction: column; height: 100vh; }
+    header.bar { display: flex; align-items: center; gap: 10px; padding: 0 16px; height: 46px; background: #fff; border-bottom: 1px solid #e4e6e9; flex: none; }
+    .logo { font-weight: 700; color: #2563eb; }
+    .seg { display: flex; border: 1px solid #d7dade; border-radius: 7px; overflow: hidden; }
+    .seg b, .seg span { padding: 4px 12px; font-size: 12px; }
+    .seg b { background: #eef2ff; }
+    .seg span { background: #fff; color: #6b7280; }
+    .btn { display: inline-block; padding: 6px 14px; border-radius: 7px; border: 1px solid #d7dade; background: #fff; font-size: 12.5px; color: #1c1e21; cursor: pointer; }
+    .btn.pri { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .btn.dan { background: #dc2626; border-color: #dc2626; color: #fff; }
+    .btn.gho { border-color: transparent; color: #2563eb; background: transparent; }
+    .btn[disabled] { opacity: .45; pointer-events: none; }
+    main.area { flex: 1; overflow: hidden; padding: 18px 22px; }
+    footer.bar { display: flex; gap: 16px; align-items: center; height: 26px; padding: 0 14px; background: #fbfbfc; border-top: 1px solid #e4e6e9; font-size: 11.5px; color: #6b7280; flex: none; }
+    .card { background: #fff; border: 1px solid #e4e6e9; border-radius: 10px; padding: 16px; }
+    h1 { font-size: 17px; margin: 0 0 10px; }
+    h2 { font-size: 13.5px; margin: 14px 0 6px; }
+    .mut { color: #6b7280; } .sm { font-size: 11.5px; }
+    .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; margin-right: 4px; }
+    .p-g { background: #dcfce7; color: #15803d; } .p-y { background: #fef9c3; color: #a16207; } .p-r { background: #fee2e2; color: #b91c1c; } .p-b { background: #dbeafe; color: #1d4ed8; } .p-n { background: #eef0f2; color: #555; }
+    table.grid { border-collapse: collapse; width: 100%; background: #fff; }
+    table.grid th, table.grid td { border: 1px solid #e4e6e9; padding: 5px 9px; font-size: 12px; text-align: left; }
+    table.grid th { background: #fafbfc; font-weight: 600; }
+    .dots td i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+    .dotg { background: #22c55e; } .doty { background: #eab308; } .dotr { background: #ef4444; }
+    .row { display: flex; gap: 12px; align-items: center; }
+    ul.pl { margin: 6px 0; padding-left: 18px; } ul.pl li { margin: 3px 0; }
+    .field { display: block; width: 100%; padding: 6px 9px; border: 1px solid #d7dade; border-radius: 7px; background: #fff; font-size: 12.5px; color: #1c1e21; margin: 3px 0 9px; }
+    .modal { width: 78%; max-width: 980px; margin: 42px auto 0; box-shadow: 0 18px 48px rgba(15,20,30,.22); }
+    .modal .mh { border-bottom: 1px solid #e4e6e9; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .modal .mb { padding: 16px 18px; } .modal .mf { border-top: 1px solid #e4e6e9; padding: 12px 18px; display: flex; gap: 10px; justify-content: flex-end; }
+    .scrim { display: flex; height: 100vh; background: rgba(20,24,32,.38); }
+    .scrim .modal { margin: auto; }
+    .tabbar { display: flex; gap: 14px; border-bottom: 1px solid #e4e6e9; margin-bottom: 12px; font-size: 12.5px; }
+    .tabbar b { border-bottom: 2px solid #2563eb; padding-bottom: 6px; } .tabbar span { color: #6b7280; }
+    .toast { position: absolute; top: 56px; right: 16px; background: #111827; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; }
+    .back { color: #2563eb; font-size: 12.5px; cursor: pointer; }
+    .stagebar { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .stagebar i { font-style: normal; font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #eef0f2; color: #555; }
+    .stagebar i.on { background: #dbeafe; color: #1d4ed8; } .stagebar i.done { background: #dcfce7; color: #15803d; }
+    .warnbox { border: 1px solid #fca5a5; background: #fef2f2; border-radius: 8px; padding: 10px 12px; color: #991b1b; font-size: 12.5px; }
+    .okbox { border: 1px solid #86efac; background: #f0fdf4; border-radius: 8px; padding: 10px 12px; color: #166534; font-size: 12.5px; }
+    .audit { border-left: 3px solid #f59e0b; background: #fffbeb; padding: 8px 11px; border-radius: 6px; font-size: 12px; color: #92400e; margin-top: 12px; }
+    .cols5 { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 1.2fr; gap: 10px; height: 62%; }
+    .colcard { background: #fff; border: 1px solid #e4e6e9; border-radius: 10px; padding: 10px; overflow: hidden; }
+    .colcard h3 { margin: 0 0 8px; font-size: 12px; color: #6b7280; }
+    .ln { height: 9px; border-radius: 4px; background: #edeff1; margin: 7px 0; }
+    .ln.sel { outline: 2px solid #2563eb; }
+    .drawer { border-top: 1px solid #e4e6e9; background: #fff; padding: 10px 16px; flex: none; }
+    .prog { height: 8px; border-radius: 999px; background: #e5e7eb; overflow: hidden; }
+    .prog i { display: block; height: 100%; background: #2563eb; }
+    .kbd { border: 1px solid #d7dade; border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; background: #fff; font-size: 11px; }
+    .sheet { background: #fff; padding: 26px 30px; color: #111; }
+    .sheet .stamp { border: 2px solid #b91c1c; color: #b91c1c; border-radius: 6px; padding: 4px 10px; display: inline-block; font-weight: 700; }
+  </style>
+lanes:
+  - id: startup
+    title: 启动与恢复
+    tone: info
+    note: 三种启动形态由代码分支决定：有历史会话自动打开最新（App.jsx L100-105）、待处理领域建议弹窗（L108-118）、已配远端接口弹出境确认（L93-96）。
+  - id: import
+    title: 数据导入与预检
+    tone: info
+    note: 入口三种：按钮 / 快捷键 / 拖拽（松开即开弹窗并预检，App.jsx L236-264）。整批预检失败给出「换一类导入」出路（L224-235）。
+  - id: align
+    title: 对齐与检验
+    tone: info
+    note: 匹配完成自动弹 MatchConfirmDialog（DataLibraryPanel L388-391）；「确认匹配，开始检验」才进入检验流水线。
+  - id: review
+    title: 复核工作台
+    tone: neutral
+    note: 有会话即渲染此区（App.jsx L317-347）：摘要带 + 五列矩阵 + 溯源连线 + 底部证据链抽屉。
+  - id: output
+    title: 结论与导出
+    tone: success
+    note: 打印版式在屏幕外渲染（794px=A4），PDF 逐页截图；能力档位句同时出现在摘要带与导出物首页。
+  - id: manage
+    title: 资料库与管理
+    tone: neutral
+    note: 标准区/报告区两页为全屏视图（variant=page，带返回）；设置、历史、资料库为全局浮层，任何界面可达。
+  - id: errors
+    title: 错误与中断
+    tone: danger
+    enter: any
+    note: 触发路径写在屏内注释；虚线为恢复出路。审计口径：每条错误都必须给出路（HIG）。
+screens:
+  - id: H00
+    title: 报告库（无会话首页）
+    badges: [home]
+    note: 无活跃会话时主区即报告库列表；空态行「导入检测报告开始对齐」（ReportLibraryView L39）。标准区是其姊妹页 L02。
+  - id: S00
+    title: 启动自动恢复
+    lane: startup
+    note: 恢复 N 个历史会话后自动 activateSession(最新)，曾静默进入——已修复：补 toast「已恢复最近会话：X」，与手动切换对称（App.jsx 启动 effect）。
+  - id: S01
+    title: 会话历史浮层
+    lane: startup
+    note: 切换/恢复/删除持久化会话；「恢复」有检查点续跑、无检查点重跑。发现 6 收回：软删除 + 10s toast 撤销在顶栏与历史面板两处均存在。
+  - id: S02
+    title: 领域建议待处理弹窗
+    lane: startup
+    note: listPendingSuggestions 非空即弹，先于用户任何操作出现在首屏。审计 ⚠ 打断优先级
+  - id: I01
+    title: 导入弹窗 · 预检清单
+    lane: import
+    note: 拖入路径一次性消费（App.jsx L219-222 注释：防陈旧路径重跑预检）。onNeedSettings → 关弹窗开设置。
+  - id: I02
+    title: 导入任务进行中
+    lane: import
+    note: 后台任务队列（useImportJobs）；阶段流水线 ImportStages；完成回调 bumpLibrary 刷新库。
+  - id: I03
+    title: 预检失败 · 换类出路
+    lane: import
+    note: importRptAsStd / importStdAsRpt（App.jsx L224-235）：路径原样带到另一类弹窗并切换区域 —— 「出错要给出路」的正面样本。
+  - id: I04
+    title: 导入完成 · 溯源面板
+    lane: import
+    note: 每条产物带 endpoint_class（本机/远端）写入 parse_artifacts，事后可查「这份结果当时有没有把 PDF 送出去」（README §安全说明）。
+  - id: A01
+    title: 发起对齐（报告 × 标准）
+    lane: align
+    note: 入口原仅在数据资料库浮层 AlignDialog；已修复：报告库每行新增「发起对齐」直达（App 层挂 AlignDialog 实例，回调链与浮层一致）。
+  - id: A02
+    title: 匹配结果确认
+    lane: align
+    note: 匹配完成后自动弹出（onMatchReady）；未匹配项/补充映射/拆分/改配对在此完成，「确认匹配，开始检验」为唯一主行动。
+  - id: A03
+    title: 检验流水线运行
+    lane: align
+    note: 矩阵底部进度行；可取消（「对齐已取消」「任务已取消，可从断点续跑」）；右下角卡为非当前会话时的进度形态。
+  - id: R01
+    title: 复核工作台 · 红绿灯矩阵
+    lane: review
+    note: 主屏。筛选 all/declared/recommended/selected/issues（App.jsx L46）；摘要带含能力档位句；状态栏常驻远端主机。
+  - id: R02
+    title: 复核面板（批准/驳回）
+    lane: review
+    note: 结论每次改动记追加式审计 audit_log（v51，禁改禁删、逐行串链）。审计发现 4 已定：复核完成的下一步 = 送签（V03，自签留痕），不再隐没。
+  - id: R03
+    title: 溯源 · 证据链抽屉+原文定位
+    lane: review
+    note: 选中即自动展开底部抽屉；selectClause 将标准侧条款行滚入可视区并平滑滚动（App.jsx L150-156）；TraceOverlay 只画选中项连线。
+  - id: V01
+    title: 导出 PDF 预览
+    lane: output
+    note: 菜单「导出 PDF」无活跃会话时禁用（App.jsx L208-211，HIG 1.3 正面样本）；失败态有「生成失败/保存失败」。发现 4：未送签时在预览内警示「未送签」并给「去送签」出路（V03），导出仍可继续（留痕提示而非拦截，单人操作口径）。
+  - id: V02
+    title: 打印版式（A4 导出物）
+    lane: output
+    note: 首页首行 = 能力档位句（capability.js 生成，无人工措辞入口）：草稿档明示「不得直接进入实验室质量管理体系」。发现 4：页尾签字栏按送签留痕填充（签字=本人自签 + 时间）；未送签 = 空白栏 + 警示，不再虚构手签占位。
+  - id: V03
+    title: 送签 · 自签留痕
+    lane: output
+    note: 产品决策（2026-11-21）：软件单人操作，送签为标准环节，可由操作人本人自签。动作 = 确认签字，向追加式 audit_log（v51 哈希链）写 session_signed 事件留痕；后续可切换为批签中心 API（接口位）。
+  - id: L01
+    title: 数据资料库浮层
+    lane: manage
+    note: 标准库/报告库/对齐会话 + 导入任务队列；发起对齐的 AlignDialog 从这里发起。⌘⇧L 可达。
+  - id: L02
+    title: 标准区 · 标准列表
+    lane: manage
+    note: activeArea=standard 时主区整屏切换（与是否有会话无关）。搜索「标准号 / 名称…」。
+  - id: L12
+    title: 标准详情（页级）
+    lane: manage
+    note: variant=page：条款/溯源/范围/模板等 Tab；「导入标准」仍在页面内。
+  - id: L13
+    title: 报告详情（页级）
+    lane: manage
+    note: ReportDetailDialog variant=page：概览/会话/表格/本体 Tab；点击历史会话可直接跳工作台（onSessionSelect）。
+  - id: L04
+    title: 设置
+    lane: manage
+    note: LLM/向量化/解析通道/TSA/钥匙串五段；「数据出境」状态在 StatusBar 与设置页双处可见。
+  - id: L05
+    title: 数据出境二次确认
+    lane: manage
+    note: 保存或测试远端接口即弹（列明外发字段类别与目标主机）；启动时对存量配置补提示一次。审计 ⚠ 下次启动仍会提示=重复打断，与 X05 联动看。
+  - id: X01
+    title: 预检门禁拦截（8 规则）
+    lane: errors
+    note: 触发：导入弹窗或对齐前。completeness/format/timeliness/consistency/rounding/timelogic/delta/cross_indicator。出路=修正后重新预检。
+  - id: X02
+    title: 接口未配置 / 远端被拒
+    lane: errors
+    note: 触发：导入/恢复/对齐时 LLM 缺失（状态栏「未配置 LLM（点击设置）」）；或解析服务指向远端且未开「允许远端解析服务」。出路=点开设置（onNeedSettings 链路三处一致）。
+  - id: X03
+    title: 对齐已取消 / 已中断
+    lane: errors
+    note: 触发：检验中取消或任务中断。出路=断点续跑（useSessionResume：有检查点续跑，无则重跑）；缺模型设置时自动打开设置。
+  - id: X04
+    title: 导出失败
+    lane: errors
+    note: 触发：PDF 生成失败 / 保存失败。已修复：常见成因归因提示（磁盘/权限）+ 重试按钮；保存失败文案同步归因。
+  - id: X05
+    title: 出境确认取消 · 常驻提示
+    lane: errors
+    note: 启动补提示被取消：不阻断使用，但状态栏持续显示远端主机，下次启动仍会提示（App.jsx L91-92 注释）。审计 ⚠ 与 L05 联查是否构成每日噪音。
+edges:
+  - { from: H00, to: I01, label: 导入报告 / 导入标准（按钮 · 快捷键 · 拖拽） }
+  - { from: H00, to: L02, label: 切到标准区 }
+  - { from: H00, to: L01, label: 数据资料库 }
+  - { from: H00, to: L13, label: 点击报告行 }
+  - { from: H00, to: A01, label: 行内「发起对齐」（首页直达） }
+  - { from: H00, to: R01, label: 切换已有会话 ⌘1–9（toast「已切换对齐会话」） }
+  - { from: H00, to: L04, label: 设置 ⌘, }
+  - { from: L02, to: I01, label: 导入标准 }
+  - { from: L02, to: H00, label: 切回报告区 }
+  - { from: L02, to: L12, label: 点击标准行 }
+  - { from: L12, to: L02, kind: back, label: 返回 }
+  - { from: L12, to: I01, label: 导入标准（页内按钮） }
+  - { from: L13, to: H00, kind: back, label: 返回 }
+  - { from: L13, to: I01, label: 导入相关标准 }
+  - { from: L13, to: R01, label: 点击关联会话行 }
+  - { from: I01, to: I02, label: 开始导入（后台任务） }
+  - { from: I01, to: I03, label: 整批预检不通过, kind: error }
+  - { from: I03, to: I01, label: 换一类导入（路径原样带走 · 切区域） }
+  - { from: I02, to: L01, label: 完成 → 库自动刷新 }
+  - { from: L01, to: A01, label: 发起对齐 }
+  - { from: L01, to: I04, label: 查看导入溯源 }
+  - { from: I04, to: L01, kind: back, label: 知道了 }
+  - { from: A01, to: A02, label: 条款匹配完成 · 自动弹出 }
+  - { from: A02, to: A03, label: 确认匹配，开始检验 }
+  - { from: A03, to: R01, label: 检验完成：对齐会话已生成 }
+  - { from: A03, to: L04, label: 续跑缺模型设置 → 打开设置, kind: error }
+  - { from: R01, to: R02, label: 点击矩阵行 · 审查 }
+  - { from: R02, to: R03, label: 溯源原文 › }
+  - { from: R02, to: R01, kind: back, label: 复核完成返回 }
+  - { from: R01, to: R03, label: 选中项 · 抽屉自动展开 }
+  - { from: R03, to: R01, kind: back, label: 关闭＝取消选中 }
+  - { from: R01, to: V01, label: 导出 PDF ⌘E（无会话禁用） }
+  - { from: R01, to: V03, label: 送签 · 自签留痕（顶栏按钮） }
+  - { from: R02, to: V03, label: 复核完成 → 送签（发现 4 出口） }
+  - { from: V03, to: R01, kind: back, label: toast「已送签 · 签字留痕完成」 }
+  - { from: V03, to: V01, label: 送签完成 · 导出 PDF }
+  - { from: V01, to: V03, label: 未送签 · 去送签 }
+  - { from: V01, to: V02, label: 保存 PDF }
+  - { from: V02, to: R01, kind: back, label: toast「PDF 已保存：…」 }
+  - { from: R01, to: L02, label: 切到标准区 }
+  - { from: R01, to: L01, label: 数据资料库 }
+  - { from: R01, to: S01, label: 会话历史 ⌘⇧H }
+  - { from: R01, to: L04, label: 设置 ⌘, }
+  - { from: R01, to: H00, label: 切换到「无会话」（关闭当前会话） }
+  - { from: S00, to: R01, label: 自动打开最新会话 }
+  - { from: S00, to: H00, label: 无历史会话 }
+  - { from: S00, to: S02, label: 存在待处理领域建议 }
+  - { from: S00, to: L05, label: 已配远端接口 · 启动补提示一次 }
+  - { from: S02, to: R01, kind: back, label: 逐条处理后关闭 }
+  - { from: S02, to: A02, label: 关闭时补弹排队中的匹配确认（发现 3 仲裁） }
+  - { from: L04, to: L05, label: 保存 / 测试远端接口 }
+  - { from: L05, to: L04, kind: back, label: 确认后返回 }
+  - { from: L05, to: X05, label: 取消（不记录确认）, kind: error }
+  - { from: S01, to: R01, label: 恢复（有检查点续跑 · 否则重跑） }
+  - { from: S01, to: L04, label: 恢复缺设置 → 打开设置, kind: error }
+  - { from: X01, to: I01, kind: back, label: 修正来源后重新预检 }
+  - { from: X02, to: L04, kind: back, label: 「点击设置」直达 }
+  - { from: X03, to: A03, kind: back, label: 断点续跑 }
+  - { from: X03, to: R01, label: 放弃，看已完成部分 }
+  - { from: X04, to: V01, kind: back, label: 留在预览重试 }
+  - { from: X05, to: R01, kind: back, label: 可继续使用（状态栏常驻远端主机） }
+  - { from: X05, to: L04, label: 改回本机地址 }
+notes:
+  - 会话是状态根：session===null 渲染报告库，否则渲染矩阵工作台（App.jsx L311-317）。同一界面语义由 activeArea 与 session 双轴决定，用户可见的「页面」心智模型与其对应关系是全流程审计的核心问题。
+  - 审计发现 1（已修复）：启动自动恢复补 toast「已恢复最近会话：X」，与手动切换提示对称（App.jsx 启动 effect）。
+  - 审计发现 2（已修复）：报告库每行「发起对齐」直达，不再需要绕道资料库浮层；工作台侧本轮未加（语义为对当前报告重跑对齐，待产品确认）。
+  - 审计发现 3（部分修复）：匹配完成自动弹（A02）在领域建议弹窗（S02）打开时进队列、关闭后补弹（App.jsx openMatchConfirm/flushPendingMatch）；出境启动提示本就在 await 链上串行，无需仲裁。
+  - 审计发现 4（已定 · 实现中）：送签为标准环节保留，单人可本人自签，留痕即达标——向 audit_log 写 session_signed 事件（v51 哈希链，改动可检出），后续可接入批签中心 API。流程上 R01/R02 均有送签入口，V01 未送签给出路警示，V02 签字栏按留痕填充。
+  - 审计发现 5（已修复）：导出失败常见成因归因（磁盘/权限）+ 重试按钮；保存失败 toast 同步归因（PdfPreviewDialog）。
+  - 审计发现 6（收回，审计误判）：会话删除的撤销在代码中本已存在且两处入口一致——软删除 + 10s toast 撤销（Header.jsx L82-100、SessionHistoryPanel L58-80）。
+  - 全局规则：所有浮层 Esc/背景可关；toast 2.6s；快捷键 ⌘1–9 切会话、⌘E 导出、⌘, 设置；状态栏常驻远端主机与「未配置 LLM」提醒；拖拽遮罩「松开以导入标准/报告」按当前区域。

@@ -1,0 +1,24 @@
+[package]
+name = "api-server"
+version = "0.1.0"
+description = "TraceLink API 服务（Axum，web 端的后端）"
+authors = ["narrativeos"]
+edition = "2021"
+
+[dependencies]
+trace-core = { workspace = true }
+axum = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+rusqlite = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+futures-util = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "test-util", "rt-multi-thread"] }
+tower = { workspace = true }

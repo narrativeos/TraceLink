@@ -1,0 +1,42 @@
+{
+  "id": "case-concept-lateral-partof",
+  "description": "概念中介·横向 part_of：条款标 c-变压器，检测项标 c-绕组（绕组 part_of 变压器）→ 横向关系召回为候选（无树连接也能召回）",
+  "standard": {
+    "standard_id": "STD-GOLDEN-20",
+    "standard_no": "GB 50150-GOLDEN-20",
+    "standard_name": "横向 part_of golden",
+    "clauses": [
+      { "clause_id": "1.0.1", "chapter_id": "1", "chapter_title": "1 变压器", "title": "变压器试验", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [],
+    "clauseOnto": [
+      { "clauseId": "1.0.1", "conceptId": "c-变压器", "conceptName": "变压器" }
+    ],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-GOLDEN-20",
+    "subject": {},
+    "ontologyEntries": [],
+    "itemOnto": [
+      { "itemId": "i1", "conceptId": "c-绕组", "conceptName": "绕组" }
+    ],
+    "test_items": [
+      { "item_id": "i1", "name": "绕组直流电阻", "test_method": "直流电桥" }
+    ]
+  },
+  "snapshot": {
+    "concepts": [
+      { "id": "c-变压器", "name": "变压器", "parentId": null },
+      { "id": "c-绕组", "name": "绕组", "parentId": null }
+    ],
+    "relations": [
+      { "fromConceptId": "c-绕组", "toConceptId": "c-变压器", "relation": "part_of" }
+    ],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": [],
+    "concept_candidates": { "1.0.1": ["i1"] }
+  }
+}

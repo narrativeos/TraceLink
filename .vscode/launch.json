@@ -1,0 +1,55 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Rust 主进程调试：编译并启动 Tauri 应用（lldb），前置启动 Vite dev server
+      // 若已有 `pnpm tauri dev` 在跑（1420 被占用），vite dev 任务会复用现有 dev server，
+      // 无需先停掉（会多开一个调试窗口，属正常现象）
+      "type": "lldb",
+      "request": "launch",
+      "name": "调试 Rust（Tauri 主进程）",
+      "preLaunchTask": "vite dev",
+      "cargo": {
+        "args": [
+          "run",
+          "--manifest-path",
+          "${workspaceFolder}/src-tauri/Cargo.toml",
+          "--no-default-features"
+        ]
+      },
+      "cwd": "${workspaceFolder}/src-tauri",
+      "dir": "${workspaceFolder}/src-tauri",
+      // SIGTERM（Stop 按钮 / 外部终止）不再以红色「发生异常」横幅停住会话，
+      // 直接放行让进程正常退出
+      // 注意：本机 lldb 版本的 process handle 只支持短选项 -s/-p（无 --kill 选项），
+      // 长选项 --stop 也会报 "unknown or ambiguous option"
+      "initCommands": ["process handle SIGTERM -s false -p true"]
+    },
+    {
+      // 附加到已在运行的 Tauri 进程（例如终端里跑着 `pnpm tauri dev`）
+      // 弹出进程选择列表，选 target/debug/TraceLink
+      "type": "lldb",
+      "request": "attach",
+      "name": "Attach 到运行中的 Tauri 进程",
+      "pid": "${command:pickProcess}"
+    },
+    {
+      // 前端 JS 调试：Chrome 打开 Vite dev server（与 Tauri webview 内代码一致）
+      // 注意：Chrome 里没有 Tauri API（PDF 加载/导出会自动走浏览器回退逻辑）
+      // 若要调试 Tauri webview 内的 JS：macOS 上用 Safari → 开发 → 对应窗口（debug 构建默认开启 devtools）
+      "type": "chrome",
+      "request": "launch",
+      "name": "调试前端（Chrome + Vite）",
+      "url": "http://localhost:1420",
+      "webRoot": "${workspaceFolder}/src",
+      "preLaunchTask": "vite dev"
+    }
+  ],
+  "compounds": [
+    {
+      // 同时调试 Rust 主进程 + 前端（Chrome 里看 JS，lldb 断 Rust）
+      "name": "全量调试（Rust + 前端）",
+      "configurations": ["调试 Rust（Tauri 主进程）", "调试前端（Chrome + Vite）"]
+    }
+  ]
+}

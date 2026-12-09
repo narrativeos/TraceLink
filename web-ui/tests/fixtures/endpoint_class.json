@@ -1,0 +1,69 @@
+{
+  "//": "跨语言契约（WP-05 / H3）：src/llm/egress.js（外发告知，WHATWG URL）与 src-tauri/src/net_class.rs（结论归因落库，手写解析）必须对同一份用例给出同一 host 与同一类别。任一侧改动都必须让另一侧的测试同步通过。",
+  "//host": "expect_host 是**归一化后**的主机名：去 IPv6 中括号、小写、去 userinfo 与端口；解析不出主机时为 null。",
+  "//class": "local = 仅回环；remote = 其余一切（含内网 IP / 内网域名）；解析失败按 remote 处理（fail closed）；空串 = unconfigured。",
+  "//ipv6": "IPv6 长格式（如 0:0:0:0:0:0:0:1）**不在**用例内：WHATWG 会压缩为 ::1 判 local，Rust 侧不做 IPv6 压缩会判 remote。分歧方向只造成「多提示/多标远端」（fail closed），不会把远端误判为本地，故明确钉为不比对项，不为此引入一段需要独立测试的 IPv6 规范化代码。",
+  "cases": [
+    { "url": "http://127.0.0.1:11434/v1", "expect_host": "127.0.0.1", "expect_class": "local" },
+    { "url": "http://localhost:11434/v1", "expect_host": "localhost", "expect_class": "local" },
+    { "url": "http://LOCALHOST:11434/v1", "expect_host": "localhost", "expect_class": "local" },
+    { "url": "  http://127.0.0.1:11434/v1  ", "expect_host": "127.0.0.1", "expect_class": "local" },
+    { "url": "127.0.0.1:11434", "expect_host": "127.0.0.1", "expect_class": "local" },
+    { "url": "http://[::1]:11434/v1", "expect_host": "::1", "expect_class": "local" },
+    { "url": "http://0.0.0.0:11434/v1", "expect_host": "0.0.0.0", "expect_class": "local" },
+    {
+      "url": "http://ollama.internal:11434/v1",
+      "expect_host": "ollama.internal",
+      "expect_class": "remote"
+    },
+    {
+      "url": "https://Intranet-Node.Localhost:11434/v1",
+      "expect_host": "intranet-node.localhost",
+      "expect_class": "local"
+    },
+    {
+      "url": "http://192.168.1.20:11434/v1",
+      "expect_host": "192.168.1.20",
+      "expect_class": "remote"
+    },
+    { "url": "http://10.0.0.5:8000/v1", "expect_host": "10.0.0.5", "expect_class": "remote" },
+    {
+      "url": "http://169.254.169.254/latest/meta-data",
+      "expect_host": "169.254.169.254",
+      "expect_class": "remote"
+    },
+    { "url": "http://[fe80::1]:11434/v1", "expect_host": "fe80::1", "expect_class": "remote" },
+    {
+      "url": "https://api.openai.com/v1",
+      "expect_host": "api.openai.com",
+      "expect_class": "remote"
+    },
+    {
+      "url": "https://user:pass@hw.example.com:8443/v1",
+      "expect_host": "hw.example.com",
+      "expect_class": "remote"
+    },
+    {
+      "url": "http://127.0.0.1.evil.com/v1",
+      "expect_host": "127.0.0.1.evil.com",
+      "expect_class": "remote"
+    },
+    {
+      "url": "http://evil.com/?u=http://127.0.0.1:11434",
+      "expect_host": "evil.com",
+      "expect_class": "remote"
+    },
+    {
+      "url": "http://127.0.0.1:11434/../evil",
+      "expect_host": "127.0.0.1",
+      "expect_class": "local"
+    },
+    { "url": "/v1/chat/completions", "expect_host": "v1", "expect_class": "remote" },
+    { "url": "not a url", "expect_host": null, "expect_class": "remote" },
+    { "url": "://127.0.0.1:11434", "expect_host": null, "expect_class": "remote" },
+    { "url": "ht tp://127.0.0.1:11434", "expect_host": null, "expect_class": "remote" },
+    { "url": "http://", "expect_host": null, "expect_class": "remote" },
+    { "url": "", "expect_host": null, "expect_class": "unconfigured" },
+    { "url": "   ", "expect_host": null, "expect_class": "unconfigured" }
+  ]
+}

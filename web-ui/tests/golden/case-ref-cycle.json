@@ -1,0 +1,35 @@
+{
+  "id": "case-ref-cycle",
+  "description": "引用链·环不无限循环：A→B、B→A 成环，A 匹配 → B 由 A 覆盖，A 不被重复覆盖（visited 防环）",
+  "standard": {
+    "standard_id": "STD-GOLDEN-32",
+    "standard_no": "GB 50150-GOLDEN-32",
+    "standard_name": "引用链环 golden",
+    "clauses": [
+      { "clause_id": "1.0.1", "chapter_id": "1", "chapter_title": "1 总则", "title": "A", "is_testable_item": true, "requirement_type": "mandatory" },
+      { "clause_id": "1.0.2", "chapter_id": "1", "chapter_title": "1 总则", "title": "B", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [],
+    "clauseOnto": [],
+    "clauseRefs": [
+      { "fromClauseId": "1.0.1", "toClauseId": "1.0.2", "relation": "references" },
+      { "fromClauseId": "1.0.2", "toClauseId": "1.0.1", "relation": "references" }
+    ]
+  },
+  "report": {
+    "report_id": "R-GOLDEN-32",
+    "subject": {},
+    "ontologyEntries": [],
+    "itemOnto": [],
+    "test_items": []
+  },
+  "snapshot": {
+    "concepts": [],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": [],
+    "assumed_matched": ["1.0.1"],
+    "covered_clauses": { "1.0.2": "1.0.1" }
+  }
+}

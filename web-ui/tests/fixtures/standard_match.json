@@ -1,0 +1,499 @@
+{
+  "//": "跨语言契约（WP-09 · B1 第一处）：前端 src/utils/standardMatch.js 与 Rust src-tauri/src/alignment/standard_match.rs 必须对同一份用例给出同一结果（noHit 口径经由 checkDeclaredStandards / check_declared_standards 端到端比对）。任一侧改动都必须让另一侧跟上。",
+  "//extract_part": "extract_part 的两侧副本不在同一文件：JS 在 standardMatch.js，Rust 在 import/scope.rs::extract_part（被 standard_match.rs::no_hit 调用）。它是「多部分标准跨部分误配」的唯一防线，故一并钉住。",
+  "//known_conservatism": "expect 是**两侧现有一致**的行为，其中两处是有意口径而非 bug：① 年份不同即判不命中（版本不同的标准不是同一标准 ⇒ 声明旧版而库内是新版时报「不在库」）；② declared 里的纯空白串不被过滤（JS filter(Boolean) 与 Rust !is_empty() 同形），按缺失处理。",
+  "//preflight": "src-tauri/src/preflight/features.rs 的 timeliness_features 原自带第三份归一化（to_uppercase + GBT→GB/T + 仅全等），与本表口径不同；WP-09 起它改读本表的 no_hit 判据（经由 standard_match::no_hit），故预检的时效性判定与「声明标准就位检查」现在必须同结论。",
+  "normalize": [
+    {
+      "input": "GB 50150-2016",
+      "expect": "gb501502016"
+    },
+    {
+      "input": "ＧＢ５０１５０－２０１６",
+      "expect": "gb501502016"
+    },
+    {
+      "input": "GB/T 1094.1",
+      "expect": "gbt10941"
+    },
+    {
+      "input": "GB/T 1094.1—2013",
+      "expect": "gbt109412013"
+    },
+    {
+      "input": "Q/GDW 11651.1—2017",
+      "expect": "qgdw1165112017"
+    },
+    {
+      "input": "Ｑ／ＧＤＷ 11651.２—2017",
+      "expect": "qgdw1165122017"
+    },
+    {
+      "input": "DL/T 596-2021",
+      "expect": "dlt5962021"
+    },
+    {
+      "input": "ＤＬ／Ｔ ５９６－２０２１",
+      "expect": "dlt5962021"
+    },
+    {
+      "input": "GB 50150（2016）",
+      "expect": "gb501502016"
+    },
+    {
+      "input": "  ",
+      "expect": ""
+    },
+    {
+      "input": "变压器验收",
+      "expect": "变压器验收"
+    },
+    {
+      "input": "GB50150",
+      "expect": "gb50150"
+    },
+    {
+      "input": "gb-50150-2016",
+      "expect": "gb501502016"
+    },
+    {
+      "input": "Q/GDW 11651.12—2017",
+      "expect": "qgdw11651122017"
+    },
+    {
+      "input": "11651.1—20170",
+      "expect": "11651120170"
+    },
+    {
+      "input": "GB 50150-2016 ",
+      "expect": "gb501502016"
+    }
+  ],
+  "extract_part": [
+    {
+      "input": "Q/GDW 11651.1—2017",
+      "expect": "1"
+    },
+    {
+      "input": "Q/GDW 11651.12—2017",
+      "expect": "12"
+    },
+    {
+      "input": "GB 50150-2016",
+      "expect": null
+    },
+    {
+      "input": "GB/T 1094.1",
+      "expect": null
+    },
+    {
+      "input": "GB/T 1094.1—2013",
+      "expect": "1"
+    },
+    {
+      "input": "Ｑ／ＧＤＷ 11651.２—2017",
+      "expect": "2"
+    },
+    {
+      "input": "11651.1—20170",
+      "expect": null
+    },
+    {
+      "input": "11651.1—2017 尾",
+      "expect": null
+    },
+    {
+      "input": "  ",
+      "expect": null
+    },
+    {
+      "input": "变压器",
+      "expect": null
+    }
+  ],
+  "declared": [
+    {
+      "name": "exact_hit_and_missing",
+      "report": {
+        "declared_standards": [
+          "GB 50150-2016",
+          "DL/T 700-未知"
+        ]
+      },
+      "standards": [
+        {
+          "standard_id": "s1",
+          "standard_no": "GB 50150-2016"
+        },
+        {
+          "standard_id": "s2",
+          "standard_no": "GB/T 1094.1—2013"
+        },
+        {
+          "standard_id": "s3",
+          "standard_no": "Q/GDW 11651.1—2017"
+        },
+        {
+          "standard_id": "s4",
+          "standard_no": "Q/GDW 11651.2—2017"
+        },
+        {
+          "standard_id": "s5",
+          "standard_no": "ＤＬ／Ｔ ５９６－２０２１"
+        },
+        {
+          "standard_id": "s6",
+          "standard_no": "变压器验收规范"
+        }
+      ],
+      "expect_matched": [
+        {
+          "declared_no": "GB 50150-2016",
+          "standard_id": "s1",
+          "standard_no": "GB 50150-2016"
+        }
+      ],
+      "expect_missing": [
+        "DL/T 700-未知"
+      ]
+    },
+    {
+      "name": "prefix_short_side_ge_6",
+      "report": {
+        "declared_standards": [
+          "GB50150"
+        ]
+      },
+      "standards": [
+        {
+          "standard_id": "s1",
+          "standard_no": "GB 50150-2016"
+        },
+        {
+          "standard_id": "s2",
+          "standard_no": "GB/T 1094.1—2013"
+        },
+        {
+          "standard_id": "s3",
+          "standard_no": "Q/GDW 11651.1—2017"
+        },
+        {
+          "standard_id": "s4",
+          "standard_no": "Q/GDW 11651.2—2017"
+        },
+        {
+          "standard_id": "s5",
+          "standard_no": "ＤＬ／Ｔ ５９６－２０２１"
+        },
+        {
+          "standard_id": "s6",
+          "standard_no": "变压器验收规范"
+        }
+      ],
+      "expect_matched": [
+        {
+          "declared_no": "GB50150",
+          "standard_id": "s1",
+          "standard_no": "GB 50150-2016"
+        }
+      ],
+      "expect_missing": []
+    },
+    {
+      "name": "short_code_guard_lt_6",
+      "report": {
+        "declared_standards": [
+          "GB5"
+        ]
+      },
+      "standards": [
+        {
+          "standard_id": "s1",
+          "standard_no": "GB 50150-2016"
+        },
+        {
+          "standard_id": "s2",
+          "standard_no": "GB/T 1094.1—2013"
+        },
+        {
+          "standard_id": "s3",
+          "standard_no": "Q/GDW 11651.1—2017"
+        },
+        {
+          "standard_id": "s4",
+          "standard_no": "Q/GDW 11651.2—2017"
+        },
+        {
+          "standard_id": "s5",
+          "standard_no": "ＤＬ／Ｔ ５９６－２０２１"
+        },
+        {
+          "standard_id": "s6",
+          "standard_no": "变压器验收规范"
+        }
+      ],
+      "expect_matched": [],
+      "expect_missing": [
+        "GB5"
+      ]
+    },
+    {
+      "name": "fullwidth_declared",
+      "report": {
+        "declared_standards": [
+          "ＧＢ５０１５０－２０１６"
+        ]
+      },
+      "standards": [
+        {
+          "standard_id": "s1",
+          "standard_no": "GB 50150-2016"
+        },
+        {
+          "standard_id": "s2",
+          "standard_no": "GB/T 1094.1—2013"
+        },
+        {
+          "standard_id": "s3",
+          "standard_no": "Q/GDW 11651.1—2017"
+        },
+        {
+          "standard_id": "s4",
+          "standard_no": "Q/GDW 11651.2—2017"
+        },
+        {
+          "standard_id": "s5",
+          "standard_no": "ＤＬ／Ｔ ５９６－２０２１"
+        },
+        {
+          "standard_id": "s6",
+          "standard_no": "变压器验收规范"
+        }
+      ],
+      "expect_matched": [
+        {
+          "declared_no": "ＧＢ５０１５０－２０１６",
+          "standard_id": "s1",
+          "standard_no": "GB 50150-2016"
+        }
+      ],
+      "expect_missing": []
+    },
+    {
+      "name": "fullwidth_lib_side",
+      "report": {
+        "declared_standards": [
+          "DL/T 596-2021"
+        ]
+      },
+      "standards": [
+        {
+          "standard_id": "s5",
+          "standard_no": "ＤＬ／Ｔ ５９６－２０２１"
+        }
+      ],
+      "expect_matched": [
+        {
+          "declared_no": "DL/T 596-2021",
+          "standard_id": "s5",
+          "standard_no": "ＤＬ／Ｔ ５９６－２０２１"
+        }
+      ],
+      "expect_missing": []
+    },
+    {
+      "name": "part_mismatch_picks_right_part",
+      "report": {
+        "declared_standards": [
+          "Q/GDW 11651.1—2017"
+        ]
+      },
+      "standards": [
+        {
+          "standard_id": "s3",
+          "standard_no": "Q/GDW 11651.1—2017"
+        },
+        {
+          "standard_id": "s4",
+          "standard_no": "Q/GDW 11651.2—2017"
+        }
+      ],
+      "expect_matched": [
+        {
+          "declared_no": "Q/GDW 11651.1—2017",
+          "standard_id": "s3",
+          "standard_no": "Q/GDW 11651.1—2017"
+        }
+      ],
+      "expect_missing": []
+    },
+    {
+      "name": "part_match_year_diff_still_miss",
+      "report": {
+        "declared_standards": [
+          "Q/GDW 11651.1—2021"
+        ]
+      },
+      "standards": [
+        {
+          "standard_id": "s3",
+          "standard_no": "Q/GDW 11651.1—2017"
+        }
+      ],
+      "expect_matched": [],
+      "expect_missing": [
+        "Q/GDW 11651.1—2021"
+      ]
+    },
+    {
+      "name": "declared_without_part_no_prefix_hit",
+      "report": {
+        "declared_standards": [
+          "Q/GDW 11651—2017"
+        ]
+      },
+      "standards": [
+        {
+          "standard_id": "s3",
+          "standard_no": "Q/GDW 11651.1—2017"
+        }
+      ],
+      "expect_matched": [],
+      "expect_missing": [
+        "Q/GDW 11651—2017"
+      ]
+    },
+    {
+      "name": "empty_filtered_whitespace_kept",
+      "report": {
+        "declared_standards": [
+          "",
+          "  ",
+          "GB 50150-2016"
+        ]
+      },
+      "standards": [
+        {
+          "standard_id": "s1",
+          "standard_no": "GB 50150-2016"
+        },
+        {
+          "standard_id": "s2",
+          "standard_no": "GB/T 1094.1—2013"
+        },
+        {
+          "standard_id": "s3",
+          "standard_no": "Q/GDW 11651.1—2017"
+        },
+        {
+          "standard_id": "s4",
+          "standard_no": "Q/GDW 11651.2—2017"
+        },
+        {
+          "standard_id": "s5",
+          "standard_no": "ＤＬ／Ｔ ５９６－２０２１"
+        },
+        {
+          "standard_id": "s6",
+          "standard_no": "变压器验收规范"
+        }
+      ],
+      "expect_matched": [
+        {
+          "declared_no": "GB 50150-2016",
+          "standard_id": "s1",
+          "standard_no": "GB 50150-2016"
+        }
+      ],
+      "expect_missing": [
+        "  "
+      ]
+    },
+    {
+      "name": "no_declared_key",
+      "report": {},
+      "standards": [
+        {
+          "standard_id": "s1",
+          "standard_no": "GB 50150-2016"
+        },
+        {
+          "standard_id": "s2",
+          "standard_no": "GB/T 1094.1—2013"
+        },
+        {
+          "standard_id": "s3",
+          "standard_no": "Q/GDW 11651.1—2017"
+        },
+        {
+          "standard_id": "s4",
+          "standard_no": "Q/GDW 11651.2—2017"
+        },
+        {
+          "standard_id": "s5",
+          "standard_no": "ＤＬ／Ｔ ５９６－２０２１"
+        },
+        {
+          "standard_id": "s6",
+          "standard_no": "变压器验收规范"
+        }
+      ],
+      "expect_matched": [],
+      "expect_missing": []
+    },
+    {
+      "name": "two_declared_hit_same_std",
+      "report": {
+        "declared_standards": [
+          "GB 50150-2016",
+          "GB50150",
+          "变压器验收规范"
+        ]
+      },
+      "standards": [
+        {
+          "standard_id": "s1",
+          "standard_no": "GB 50150-2016"
+        },
+        {
+          "standard_id": "s2",
+          "standard_no": "GB/T 1094.1—2013"
+        },
+        {
+          "standard_id": "s3",
+          "standard_no": "Q/GDW 11651.1—2017"
+        },
+        {
+          "standard_id": "s4",
+          "standard_no": "Q/GDW 11651.2—2017"
+        },
+        {
+          "standard_id": "s5",
+          "standard_no": "ＤＬ／Ｔ ５９６－２０２１"
+        },
+        {
+          "standard_id": "s6",
+          "standard_no": "变压器验收规范"
+        }
+      ],
+      "expect_matched": [
+        {
+          "declared_no": "GB 50150-2016",
+          "standard_id": "s1",
+          "standard_no": "GB 50150-2016"
+        },
+        {
+          "declared_no": "GB50150",
+          "standard_id": "s1",
+          "standard_no": "GB 50150-2016"
+        },
+        {
+          "declared_no": "变压器验收规范",
+          "standard_id": "s6",
+          "standard_no": "变压器验收规范"
+        }
+      ],
+      "expect_missing": []
+    }
+  ]
+}

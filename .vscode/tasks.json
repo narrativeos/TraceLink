@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "shell",
+      "label": "vite dev",
+      // 1420 上已有本项目的 Vite 服务（例如终端里跑着 pnpm tauri dev）→ 直接复用，
+      // 不再走 free-port 杀进程重启：否则会把正在运行的 tauri dev 窗口的 dev server
+      // 杀掉，其 webview HMR 重连失败触发整页 reload，落在新旧 server 空窗期 → 卡死/空白。
+      // 端口被无关进程占用时 curl 校验不通过 → 仍走 pnpm dev（free-port 清理后启动）。
+      "command": "bash -c 'if curl -sf --max-time 2 http://localhost:1420/ | grep -q TraceLink; then echo \"[vite dev] 1420 已有 TraceLink Vite 服务，复用现有 dev server\"; else pnpm dev; fi'",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "VITE v|vite dev",
+          "endsPattern": "Local:|复用现有 dev server"
+        }
+      },
+      "presentation": { "reveal": "silent", "panel": "dedicated" }
+    },
+    {
+      "type": "shell",
+      "label": "tauri dev",
+      "command": "pnpm tauri dev",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "tauri",
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Running DevCommand",
+          "endsPattern": "Running `target/debug"
+        }
+      },
+      "presentation": { "reveal": "silent", "panel": "dedicated" }
+    }
+  ]
+}

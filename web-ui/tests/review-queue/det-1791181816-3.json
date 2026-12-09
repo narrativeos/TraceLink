@@ -1,0 +1,3283 @@
+{
+  "alignment_id": "det-1791181816-3",
+  "report_id": "RPT-洛口主变试验报告6",
+  "generated_at": "2026-12-04T10:13:08.580Z",
+  "decision_grammar": {
+    "confirm": "该配对正确（正样本，进 golden 飞轮）",
+    "reject": "该配对是错的（负样本，反哺概念/门控）",
+    "no_match": "该条款在本报告确无对应检测项（覆盖缺口定论）",
+    "item:<id>": "改配到该检测项（也可在 app 对齐区改）",
+    "": "搁置不处理"
+  },
+  "entries": [
+    {
+      "kind": "mapping",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "clause_id": "8.0.6",
+      "item_id": "RI-003",
+      "confidence": "low",
+      "review_status": "pending",
+      "match_type": "partial",
+      "match_evidence": "{\"name_similarity\":\"报告项侧重于“电压比”及“分接头”的测量，而标准条款侧重于“接线组别”与“极性”的物理属性检查，两者在检测内容上存在部分重叠但核心维度不完全一致。\",\"keyword_overlap\":[\"接线组别\"],\"applicability\":\"string\",\"candidate_source\":{\"concept_matched\":false,\"keyword\":true,\"vector\":false,\"concept\":false,\"fused_confidence\":0.4},\"conflict\":true}"
+    },
+    {
+      "kind": "mapping",
+      "decision": "",
+      "sampled": true,
+      "standard_id": "STD-GB501502016",
+      "clause_id": "10.0.1",
+      "item_id": "RI-011",
+      "confidence": "high",
+      "review_status": "confirmed",
+      "match_type": "semantic",
+      "match_evidence": "{\"name_similarity\":\"报告项包含条款要求的交流耐压试验和局部放电试验。\",\"keyword_overlap\":[\"耐压试验\",\"局部放电试验\"],\"applicability\":\"string\",\"candidate_source\":{\"concept_matched\":false,\"keyword\":false,\"vector\":true,\"concept\":false,\"fused_confidence\":0.3},\"conflict\":true}"
+    },
+    {
+      "kind": "mapping",
+      "decision": "",
+      "sampled": true,
+      "standard_id": "STD-GB501502016",
+      "clause_id": "10.0.5",
+      "item_id": "RI-011",
+      "confidence": "high",
+      "review_status": "confirmed",
+      "match_type": "semantic",
+      "match_evidence": "{\"name_similarity\":\"报告项明确包含了“局部放电试验”，与条款要求的“局部放电测量”语义一致。\",\"keyword_overlap\":[\"局部放电试验\"],\"applicability\":\"string\",\"candidate_source\":{\"concept_matched\":false,\"keyword\":true,\"vector\":true,\"concept\":false,\"fused_confidence\":0.5},\"conflict\":true}"
+    },
+    {
+      "kind": "mapping",
+      "decision": "",
+      "sampled": true,
+      "standard_id": "STD-GB501502016",
+      "clause_id": "15.0.2",
+      "item_id": "RI-018",
+      "confidence": "high",
+      "review_status": "confirmed",
+      "match_type": "semantic",
+      "match_evidence": "{\"name_similarity\":\"名称语义高度一致，属于条款要求的末屏绝缘电阻检测项。\",\"keyword_overlap\":[\"末屏\",\"对地\"],\"applicability\":\"ontology\",\"candidate_source\":{\"concept_matched\":false,\"keyword\":true,\"vector\":false,\"concept\":false,\"fused_confidence\":0.4}}"
+    },
+    {
+      "kind": "mapping",
+      "decision": "",
+      "sampled": true,
+      "standard_id": "STD-GB501502016",
+      "clause_id": "18.0.2-2",
+      "item_id": "RI-012",
+      "confidence": "high",
+      "review_status": "confirmed",
+      "match_type": "semantic",
+      "match_evidence": "{\"name_similarity\":\"检测项为绝缘电阻的具体测量对象，测量方法（兆欧表）与条款要求的绝缘电阻检测属性一致。\",\"keyword_overlap\":[\"绝缘电阻\"],\"applicability\":\"string\",\"candidate_source\":{\"concept_matched\":false,\"keyword\":false,\"vector\":true,\"concept\":false,\"fused_confidence\":0.3}}"
+    },
+    {
+      "kind": "mapping",
+      "decision": "",
+      "sampled": true,
+      "standard_id": "STD-GB501502016",
+      "clause_id": "20.0.3-2",
+      "item_id": "RI-012",
+      "confidence": "high",
+      "review_status": "confirmed",
+      "match_type": "semantic",
+      "match_evidence": "{\"name_similarity\":\"检测方法中明确使用了兆欧表测量，符合条款要求的测量手段。\",\"keyword_overlap\":[\"兆欧表\"],\"applicability\":\"string\",\"candidate_source\":{\"concept_matched\":false,\"keyword\":false,\"vector\":true,\"concept\":false,\"fused_confidence\":0.3}}"
+    },
+    {
+      "kind": "mapping",
+      "decision": "",
+      "sampled": true,
+      "standard_id": "STD-GB501502016",
+      "clause_id": "22.0.3",
+      "item_id": "RI-014",
+      "confidence": "high",
+      "review_status": "confirmed",
+      "match_type": "semantic",
+      "match_evidence": "{\"name_similarity\":\"试验方法描述与条款中关于绝缘电阻值满足条件时采用兆欧表替代的规定高度吻合\",\"keyword_overlap\":[\"2500V兆欧表\",\"持续时间1min\"],\"applicability\":\"string\",\"candidate_source\":{\"concept_matched\":false,\"keyword\":false,\"vector\":true,\"concept\":false,\"fused_confidence\":0.3},\"conflict\":true}"
+    },
+    {
+      "kind": "mapping",
+      "decision": "",
+      "sampled": true,
+      "standard_id": "STD-GB501502016",
+      "clause_id": "3.0.9",
+      "item_id": "RI-012",
+      "confidence": "high",
+      "review_status": "confirmed",
+      "match_type": "semantic",
+      "match_evidence": "{\"name_similarity\":\"检测项为具体的绝缘电阻测量对象，方法中明确使用了条款要求的兆欧表。\",\"keyword_overlap\":[\"兆欧表\",\"测量\"],\"applicability\":\"string\",\"candidate_source\":{\"concept_matched\":false,\"keyword\":true,\"vector\":true,\"concept\":false,\"fused_confidence\":0.5},\"conflict\":true}"
+    },
+    {
+      "kind": "mapping",
+      "decision": "",
+      "sampled": true,
+      "standard_id": "STD-GB501502016",
+      "clause_id": "4.0.3-2",
+      "item_id": "RI-019",
+      "confidence": "high",
+      "review_status": "confirmed",
+      "match_type": "semantic",
+      "match_evidence": "{\"name_similarity\":\"“C相主绝缘”是定子绕组绝缘测试的具体对象，涵盖了条款要求的绝缘电阻检测。\",\"keyword_overlap\":[\"主绝缘\",\"绝缘电阻\"],\"applicability\":\"string\",\"candidate_source\":{\"concept_matched\":false,\"keyword\":false,\"vector\":true,\"concept\":false,\"fused_confidence\":0.3},\"conflict\":true}"
+    },
+    {
+      "kind": "mapping",
+      "decision": "",
+      "sampled": true,
+      "standard_id": "STD-GB501502016",
+      "clause_id": "8.0.1",
+      "item_id": "RI-012",
+      "confidence": "high",
+      "review_status": "confirmed",
+      "match_type": "semantic",
+      "match_evidence": "{\"name_similarity\":\"语义等价，报告项为具体测量对象，标准项为测量类别\",\"keyword_overlap\":[\"铁心\",\"夹件\",\"绝缘电阻\"],\"applicability\":\"ontology\",\"candidate_source\":{\"concept_matched\":false,\"keyword\":false,\"vector\":true,\"concept\":false,\"fused_confidence\":0.3},\"conflict\":true}"
+    },
+    {
+      "kind": "mapping",
+      "decision": "",
+      "sampled": true,
+      "standard_id": "STD-GB501502016",
+      "clause_id": "8.0.13",
+      "item_id": "RI-011",
+      "confidence": "high",
+      "review_status": "confirmed",
+      "match_type": "semantic",
+      "match_evidence": "{\"name_similarity\":\"名称核心概念一致，均为绕组连同套管的交流耐压试验，且包含感应耐压，属于该条款的范畴。\",\"keyword_overlap\":[\"绕组连同套管\",\"交流耐压\"],\"applicability\":\"string\",\"candidate_source\":{\"concept_matched\":false,\"keyword\":true,\"vector\":true,\"concept\":false,\"fused_confidence\":0.5},\"conflict\":true}"
+    },
+    {
+      "kind": "mapping",
+      "decision": "",
+      "sampled": true,
+      "standard_id": "STD-GB501502016",
+      "clause_id": "8.0.6",
+      "item_id": "RI-004",
+      "confidence": "high",
+      "review_status": "confirmed",
+      "match_type": "semantic",
+      "match_evidence": "{\"name_similarity\":\"名称与条款要求的“三相接线组别和单相变压器引出线极性”语义高度一致。\",\"keyword_overlap\":[\"三相接线组别\",\"引出线极性\"],\"applicability\":\"string\",\"candidate_source\":{\"concept_matched\":false,\"keyword\":true,\"vector\":false,\"concept\":false,\"fused_confidence\":0.4}}"
+    },
+    {
+      "kind": "mapping",
+      "decision": "",
+      "sampled": true,
+      "standard_id": "STD-GB501502016",
+      "clause_id": "9.0.3",
+      "item_id": "RI-002",
+      "confidence": "high",
+      "review_status": "confirmed",
+      "match_type": "semantic",
+      "match_evidence": "{\"name_similarity\":\"名称高度相关，报告项为条款要求的“绕组连同套管的直流电阻”的简化表述。\",\"keyword_overlap\":[\"绕组\",\"直流电阻\"],\"applicability\":\"ontology\",\"candidate_source\":{\"concept_matched\":false,\"keyword\":true,\"vector\":false,\"concept\":false,\"fused_confidence\":0.4}}"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "1-3",
+      "clause_title": "1 2. 0. 1 4 密封试验 ， 应符合下列规定 :",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "1.0.0",
+      "clause_title": "1.0.0 8",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "1.0.0-2",
+      "clause_title": "1.0.0 1",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.1-2",
+      "clause_title": "10.0.1 本条规定了互感器的试验项目。",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.10",
+      "clause_title": "10.0.10 互感器误差及变比测量，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.11",
+      "clause_title": "10.0.11 测量电流互感器的励磁特性曲线，",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.12",
+      "clause_title": "10.0.12 电磁式电压互感器的励磁曲线测量",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.12-2",
+      "clause_title": "10.0.12 我国66kV",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.13",
+      "clause_title": "10.0.13 电容式电压互感器（CVT）检测",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.14",
+      "clause_title": "10.0.14 密封性能检查，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.2",
+      "clause_title": "10.0.2 各类互感器的交接试验项目，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.7",
+      "clause_title": "10.0.7 绝缘介质性能试验，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.7-2",
+      "clause_title": "10.0.7 某些结构的互感器（如倒立式少油",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.8",
+      "clause_title": "10.0.8 绕组直流电阻测量，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.9",
+      "clause_title": "10.0.9 检查互感器的接线绕组组别和极性",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "11.0.1",
+      "clause_title": "11.0.1 真空断路器的试验项目，应包括下列内容",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "11.0.2",
+      "clause_title": "11.0.2 整体绝缘电阻值测量，应符合制造厂规定。",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "11.0.3",
+      "clause_title": "11.0.3 测量每相导电回路的电阻值，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "11.0.4",
+      "clause_title": "11.0.4 交流耐压试验，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "11.0.5",
+      "clause_title": "11.0.5 测量断路器主触头的分、合闸时间",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "11.0.5-2",
+      "clause_title": "11.0.5 在合闸过程中，真空断路器的触头",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "11.0.6",
+      "clause_title": "11.0.6 测量分、合闸线圈及合闸接触器线",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "11.0.7",
+      "clause_title": "11.0.7 断路器操动机构（不包括液压操作",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "12.0.1",
+      "clause_title": "12.0.1 六氟化硫",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "12.0.11",
+      "clause_title": "12.0.11 断路器操动机构（不包括永磁操作",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "12.0.12",
+      "clause_title": "12.0.12 套管式电流互感器的试验，应按本",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "12.0.14",
+      "clause_title": "12.0.14 泄漏值标准是参照现行国家标准《",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "12.0.15",
+      "clause_title": "12.0.15 SF6气体密度继电器是带有温度",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "12.0.2",
+      "clause_title": "12.0.2 测量整体绝缘电阻值，应符合产品",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "12.0.4",
+      "clause_title": "12.0.4 交流耐压试验，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "12.0.6",
+      "clause_title": "12.0.6 测量断路器的分、合闸时间，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "12.0.8",
+      "clause_title": "12.0.8 测量断路器主、辅触头三相及同相",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "12.0.9",
+      "clause_title": "12.0.9 测量断路器合闸电阻的投入时间及电阻值，",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "12.0.9-2",
+      "clause_title": "12.0.9 合闸电阻一般均是碳质烧结电阻片",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "13.0.1",
+      "clause_title": "13.0.1 六氟化硫封闭式组合电器的试验项",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "13.0.2",
+      "clause_title": "13.0.2 测量主回路的导电电阻值，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "13.0.4",
+      "clause_title": "13.0.4 密封性试验，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "13.0.5",
+      "clause_title": "13.0.5 测量六氟化硫气体含水量，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "13.0.6",
+      "clause_title": "13.0.6 交流耐压试验，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "13.0.7-2",
+      "clause_title": "13.0.7 本条规定的试验项目是验证六氟化",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "13.0.8",
+      "clause_title": "13.0.8 气体密度继电器、压力表和压力动",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "14.0.3",
+      "clause_title": "14.0.3 测量高压限流熔丝管熔丝的直流电",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "14.0.3-2",
+      "clause_title": "14.0.3 这一条规定的目的是发现熔丝在运",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "14.0.4",
+      "clause_title": "14.0.4 测量负荷开关导电回路的电阻值，",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "14.0.4-2",
+      "clause_title": "14.0.4 隔离开关导电部分的接触好坏可以",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "14.0.5",
+      "clause_title": "14.0.5 交流耐压试验，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "14.0.6",
+      "clause_title": "14.0.6 检查操动机构线圈的最低动作电压，",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "15.0.1",
+      "clause_title": "15.0.1 套管的试验项目，应包括下列内容",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "15.0.2-2",
+      "clause_title": "15.0.2 应在安装前测量电容型套管的抽压",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "15.0.5",
+      "clause_title": "15.0.5 套管中的绝缘油质量好坏是直接关",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "16.0.1",
+      "clause_title": "16.0.1 悬式绝缘子和支柱绝缘子的试验项",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "16.0.2",
+      "clause_title": "16.0.2 测量绝缘电阻值，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "16.0.2-2",
+      "clause_title": "16.0.2 明确对悬式绝缘子和35kV",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "16.0.3",
+      "clause_title": "16.0.3 交流耐压试验，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "16.0.3-2",
+      "clause_title": "16.0.3 本条第1款中规定“35kV",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "17.0.1",
+      "clause_title": "17.0.1 电力电缆线路的试验项目，应包括下列内容",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "17.0.1-2",
+      "clause_title": "17.0.1 橡塑绝缘电力电缆采用直流耐压存在明显缺点",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "17.0.2",
+      "clause_title": "17.0.2 电力电缆线路交接试验，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "17.0.4",
+      "clause_title": "17.0.4 标准中引进了",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "17.0.5",
+      "clause_title": "17.0.5 交流耐压试验，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "17.0.6",
+      "clause_title": "17.0.6 检查电缆线路的两端相位，应与电",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "17.0.7",
+      "clause_title": "17.0.7 充油电缆的绝缘油试验项目和要求",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "18.0.1",
+      "clause_title": "18.0.1 电容器的试验项目，应包括下列内容",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "18.0.2",
+      "clause_title": "18.0.2 测量绝缘电阻，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "18.0.4",
+      "clause_title": "18.0.4 电容测量 ， 应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "18.0.4-2",
+      "clause_title": "18.0.4 现行国家标准《标称电压1000V",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "18.0.6",
+      "clause_title": "18.0.6 在电网额定电压下，对电力电容器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "19.0.1-2",
+      "clause_title": "19.0.1 本条主要是参照现行行业标准《运",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "19.0.3-2",
+      "clause_title": "19.0.3 本条是采用了水利电力部西安热工",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "19.0.4",
+      "clause_title": "19.0.4 由",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "20.0.1",
+      "clause_title": "20.0.1 金属氧化物避雷器的试验项目，应",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "20.0.3",
+      "clause_title": "20.0.3 测量金属氧化物避雷器及基座绝缘电阻，",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "20.0.4",
+      "clause_title": "20.0.4 测量金属氧化物避雷器的工频参考",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "20.0.4-2",
+      "clause_title": "20.0.4 工频参考电压是无间隙金属氧化物",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "20.0.5",
+      "clause_title": "20.0.5 测量金属氧化物避雷器直流参考电",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "20.0.5-2",
+      "clause_title": "20.0.5 直流参考电压是在对应于直流参考电流下，",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "20.0.6",
+      "clause_title": "20.0.6 检查放电计数器的动作应可靠，避",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "20.0.7",
+      "clause_title": "20.0.7 工频放电电压试验，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "21.0.1",
+      "clause_title": "21.0.1 电除尘器的试验项目，应包括下列内容",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "21.0.2",
+      "clause_title": "21.0.2 电除尘整流变压器试验，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "21.0.3",
+      "clause_title": "21.0.3 绝缘子、隔离开关及瓷套管的绝缘",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "21.0.3-2",
+      "clause_title": "21.0.3 本条增加了绝缘子、隔离开关及瓷",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "21.0.4",
+      "clause_title": "21.0.4 电除尘器振打及加热装置的电气设",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "21.0.5",
+      "clause_title": "21.0.5 测量电除尘器本体的接地电阻不应大于1Ω。",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "21.0.5-2",
+      "clause_title": "21.0.5 电",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "21.0.6",
+      "clause_title": "21.0.6 空载升压试验是指在整个电除尘器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "22.0.2",
+      "clause_title": "22.0.2 测量绝缘电阻，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "23.0.1",
+      "clause_title": "23.0.1 1kV",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "23.0.2",
+      "clause_title": "23.0.2 测量绝缘电阻，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "23.0.4",
+      "clause_title": "23.0.4 检查配电装置内不同电源的馈线间",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "24.0.1",
+      "clause_title": "24.0.1 1kV",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "24.0.1-2",
+      "clause_title": "24.0.1 从测试的必要性考虑，本条规定了1kV",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "24.0.2",
+      "clause_title": "24.0.2 测量绝缘子和线路的绝缘电阻，应",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "24.0.2-2",
+      "clause_title": "24.0.2 本条明确绝缘子的试验按本标准第",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "24.0.4",
+      "clause_title": "24.0.4 检查各相两侧的相位应一致",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "24.0.5",
+      "clause_title": "24.0.5 在额定电压下对空载线路的冲击合",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "24.0.6",
+      "clause_title": "24.0.6 测量杆塔的接地电阻值，应符合设",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "25.0.1",
+      "clause_title": "25.0.1 电气设备和防雷设施的接地装置的",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "25.0.2",
+      "clause_title": "25.0.2 接地网电气完整性测试，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "25.0.3",
+      "clause_title": "25.0.3 接地阻抗测量，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "26.0.1",
+      "clause_title": "26.0.1 低压电器的试验项目，应包括下列内容",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "26.0.2",
+      "clause_title": "26.0.2 对安装在一、二级负荷场所的低压电器，",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "26.0.3",
+      "clause_title": "26.0.3 测量低压电器连同所连接电缆及二",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "26.0.4",
+      "clause_title": "26.0.4 对电压线圈动作值进行校验时，线",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "26.0.6",
+      "clause_title": "26.0.6 对低压电器采用的脱扣器的整定，",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "26.0.7-2",
+      "clause_title": "26.0.7 本条中电阻值应满足回路使用的要",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "3.0.1",
+      "clause_title": "3.0.1 电气设备应按本标准进行交流耐压试验，",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "3.0.3",
+      "clause_title": "3.0.3 油浸式变压器及电抗器的绝缘试验",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "3.0.6",
+      "clause_title": "3.0.6 在进行与温度及湿度有关的各种试",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "3.0.8",
+      "clause_title": "3.0.8 多绕组设备进行绝缘试验时，非被",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.1",
+      "clause_title": "4.0.1 容量6000kW",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.1-3",
+      "clause_title": "4.0.1 4",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.10",
+      "clause_title": "4.0.10 测量发电机和励磁机的励磁回路连",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.11",
+      "clause_title": "4.0.11 发电机和励磁机的励磁回路连同所",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.12",
+      "clause_title": "4.0.12 测量发电机、励磁机的绝缘轴承和",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.13",
+      "clause_title": "4.0.13 测量埋入式测温计的绝缘电阻并检",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.14",
+      "clause_title": "4.0.14 发电机励磁回路的自动灭磁装置试",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.15",
+      "clause_title": "4.0.15 测量转子绕组的交流阻抗和功率损",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.16",
+      "clause_title": "4.0.16 测量三相短路特性曲线，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.17",
+      "clause_title": "4.0.17 测量空载特性曲线，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.18",
+      "clause_title": "4.0.18 测量发电机空载额定电压下灭磁时",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.19",
+      "clause_title": "4.0.19 测量发电机定子残压，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.2",
+      "clause_title": "4.0.2 各类同步发电机及调相机的交接试",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.20",
+      "clause_title": "4.0.20 测量发电机的相序，应与电网相序一致",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.21",
+      "clause_title": "4.0.21 测量轴电压，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.3",
+      "clause_title": "4.0.3 测量定子绕组的绝缘电阻和吸收比",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.4",
+      "clause_title": "4.0.4 测量定子绕组的直流电阻，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.5",
+      "clause_title": "4.0.5 定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.6-2",
+      "clause_title": "4.0.6 定子绕组交流耐压试验，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.7",
+      "clause_title": "4.0.7 测量转子绕组的绝缘电阻，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.8",
+      "clause_title": "4.0.8 测量转子绕组的直流电阻，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.9-2",
+      "clause_title": "4.0.9 转子绕组交流耐压试验，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.1",
+      "clause_title": "5.0.1 直流电机的试验项目，应包括下列内容",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.10",
+      "clause_title": "5.0.10 电机电刷磁场中性位置检查，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.10-2",
+      "clause_title": "5.0.10 电机电刷磁场中性位置检查，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.11",
+      "clause_title": "5.0.11 测录直流发电机的空载特性和以转",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.11-2",
+      "clause_title": "5.0.11 测录直流发电机的空载特性和以转",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.12",
+      "clause_title": "5.0.12 直流电动机的空转检查和空载电流",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.12-2",
+      "clause_title": "5.0.12 直流电动机的空转检查和空载电流",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.2",
+      "clause_title": "5.0.2 各类直流电机的交接试验项目应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.3",
+      "clause_title": "5.0.3 测量励磁绕组和电枢的绝缘电阻值",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.3-2",
+      "clause_title": "5.0.3 测量励磁绕组和电枢的绝缘电阻值",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.4",
+      "clause_title": "5.0.4 测量励磁绕组的直流电阻值，与出",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.4-2",
+      "clause_title": "5.0.4 测量励磁绕组的直流电阻值，与出",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.5",
+      "clause_title": "5.0.5 励磁绕组对外壳和电枢绕组对轴的",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.5-2",
+      "clause_title": "5.0.5 励磁绕组对外壳和电枢绕组对轴的",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.6",
+      "clause_title": "5.0.6 测量励磁可变电阻器的直流电阻值",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.6-2",
+      "clause_title": "5.0.6 测量励磁可变电阻器的直流电阻值",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.7",
+      "clause_title": "5.0.7 测量励磁回路连同所有连接设备的",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.7-2",
+      "clause_title": "5.0.7 测量励磁回路连同所有连接设备的的",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.8",
+      "clause_title": "5.0.8 励磁回路连同所有连接设备的交流",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.8-2",
+      "clause_title": "5.0.8 励磁回路连同所有连接设备的交流",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.9",
+      "clause_title": "5.0.9 检查电机绕组的极性及其连接，应正确",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "5.0.9-2",
+      "clause_title": "5.0.9 检查电机绕组的极性及其连接，应正确",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "6.0.1",
+      "clause_title": "6.0.1 中频发电机的试验项目，应包括下列内容",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "6.0.1-2",
+      "clause_title": "6.0.1 中频发电机的试验项目，应包括下列内容",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "6.0.2",
+      "clause_title": "6.0.2 测量绕组的绝缘电阻值，不应低于",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "6.0.2-2",
+      "clause_title": "6.0.2 测量绕组的绝缘电阻值，不应低于",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "6.0.3",
+      "clause_title": "6.0.3 测量绕组的直流电阻，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "6.0.4",
+      "clause_title": "6.0.4 绕",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "6.0.5",
+      "clause_title": "6.0.5 测录空载特性曲线，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "6.0.5-2",
+      "clause_title": "6.0.5 测录空载特性曲线，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "6.0.6",
+      "clause_title": "6.0.6 测量相序，电机出线端子标号应与相序一致。",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "6.0.6-2",
+      "clause_title": "6.0.6 测量相序，电机出线端子标号应与相序一致。",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "6.0.7",
+      "clause_title": "6.0.7 测量检温计绝缘电阻并检查是否完",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "6.0.7-2",
+      "clause_title": "6.0.7 测量检温计绝缘电阻并检查是否完",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.1",
+      "clause_title": "7.0.1 交流电动机的试验项目，应包括下列内容",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.1-2",
+      "clause_title": "7.0.1 交流电动机的试验项目，应包括下列内容",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.10",
+      "clause_title": "7.0.10 测量可变电阻器、起动电阻器、灭",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.10-2",
+      "clause_title": "7.0.10 测量可变电阻器、起动电阻器、灭",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.11",
+      "clause_title": "7.0.11 测量电动机轴承的绝缘电阻，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.11-2",
+      "clause_title": "7.0.11 测量电动机轴承的绝缘电阻，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.12",
+      "clause_title": "7.0.12 检查定子绕组的极性及其连接的正确性，",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.12-2",
+      "clause_title": "7.0.12 检查定子绕组的极性及其连接的正确性，",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.13",
+      "clause_title": "7.0.13 电动机空载转动检查和空载电流测",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.13-2",
+      "clause_title": "7.0.13 电动机空载转动检查和空载电流测",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.3-2",
+      "clause_title": "7.0.3 测量绕组的绝缘电阻和吸收比，应",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.4",
+      "clause_title": "7.0.4 测量绕组的直流电阻，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.4-2",
+      "clause_title": "7.0.4 测量绕组的直流电阻，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.7",
+      "clause_title": "7.0.7 绕线式电动机的转子绕组交流耐压试验电压，",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.7-2",
+      "clause_title": "7.0.7 绕线式电动机的转子绕组交流耐压试验电压，",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.8",
+      "clause_title": "7.0.8 同步电动机转子绕组的交流耐压试",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.8-2",
+      "clause_title": "7.0.8 同步电动机转子绕组的交流耐压试",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.9",
+      "clause_title": "7.0.9 可变电阻器、起动电阻器、灭磁电",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.9-2",
+      "clause_title": "7.0.9 可变电阻器、起动电阻器、灭磁电",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.1-2",
+      "clause_title": "8.0.1 电力变压器的试验项目，应包括下列内容",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.1-3",
+      "clause_title": "8.0.1 本条规定了电力变压器的试验项目。",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.11-2",
+      "clause_title": "8.0.11 从测试的必要性考虑将原条文中的",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.12",
+      "clause_title": "8.0.12 变压器绕组变形试验，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.12-2",
+      "clause_title": "8.0.12 变压器抗短路能力评价目前还没有",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.14",
+      "clause_title": "8.0.14 长时感应电压试验（ACLD）用",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.15",
+      "clause_title": "8.0.15 额定电压下的冲击合闸试验，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.15-2",
+      "clause_title": "8.0.15 750kV",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.16",
+      "clause_title": "8.0.16 检查变压器的相位，应与电网相位一致",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.17",
+      "clause_title": "8.0.17 测量噪声 ， 应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.2",
+      "clause_title": "8.0.2 各类变压器试验项目应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.3",
+      "clause_title": "8.0.3 油浸式变压器中绝缘油及",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.4-2",
+      "clause_title": "8.0.4 测量绕组连同套管的直流电阻条款",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.5",
+      "clause_title": "8.0.5 检查所有分接的电压比，应符合下列规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.6-2",
+      "clause_title": "8.0.6 检查变压器接线组别或极性必须与",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.7-2",
+      "clause_title": "8.0.7 本条题目修改为“铁心对地绝缘电",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.9",
+      "clause_title": "8.0.9 有载调压切换装置的检查和试验，",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "9.0.1-3",
+      "clause_title": "9.0.1 本条规定了电抗器及消弧线圈的试验项目。",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "9.0.11",
+      "clause_title": "9.0.11 测量噪声应符合本标准第8.0.",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "9.0.12",
+      "clause_title": "9.0.12 电压等级为330kV",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "9.0.13",
+      "clause_title": "9.0.13 电压等级为330kV",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "9.0.4",
+      "clause_title": "9.0.4 测量绕组连同套管的绝缘电阻、吸",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "9.0.5",
+      "clause_title": "9.0.5 测量绕组连同套管的介质损耗因数",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "9.0.6",
+      "clause_title": "9.0.6 绕组连同套管的交流耐压试验，应",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "9.0.7",
+      "clause_title": "9.0.7 测量与铁心绝缘的各紧固件的绝缘",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "9.0.8",
+      "clause_title": "9.0.8 绝缘油的试验，应符合本标准第1",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "9.0.9",
+      "clause_title": "9.0.9 非纯瓷套管的试验，应符合本标准",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-216",
+      "clause_title": "表 4. 0. 6 定子绕组交流耐压试验电压",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-220",
+      "clause_title": "表 4. 0. 22 汽轮发电机和燃气轮发电机定子绕组端部局部及",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-224",
+      "clause_title": "4. 0. 23 定子绕组端部手包绝缘施加直流电压测量，应符合下列规 定 :",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-225",
+      "clause_title": "表 7. 0. 6 电动机定子绕组交流耐压试验电压",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-228",
+      "clause_title": "表 7. 0. 7 绕线式电动机转子绕组交流耐压试验电压",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-235",
+      "clause_title": "表 1 0. 0. 4 tanδ （ % ） 限 值 （ t : 20 ℃ ）",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-237",
+      "clause_title": "表 10. 0. 5 测量电压及允许的视在放电量水平",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-242",
+      "clause_title": "表 11. 0. 4 真空断路器的交流耐受电压",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-245",
+      "clause_title": "续表 1 1. 0. 4",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-249",
+      "clause_title": "14. 0. 2 测量绝缘电阻，应符合下列规定 :",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-253",
+      "clause_title": "14. 0. 7 操动机构的试验，应符合下列规定 :",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-261",
+      "clause_title": "15. 0. 4 交流耐压试验，应符合下列规定 :",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-264",
+      "clause_title": "17. 0. 4 直流耐压试验及泄漏电流测量，应符合下列规定 :",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-275",
+      "clause_title": "表 17. 0. 7 充油电缆的绝缘油试验项目和要求",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-278",
+      "clause_title": "表 18. 0. 5 并联电容器电极对外壳交流耐压试验电压（kV）",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-281",
+      "clause_title": "表 19. 0. 1 绝缘油的试验项目及标准",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-297",
+      "clause_title": "21. 0. 6 空载升压试验，应符合下列规定 :",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-298",
+      "clause_title": "表 25. 0. 3 接地阻抗值",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-301",
+      "clause_title": "续表 25. 0. 3",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-308",
+      "clause_title": "表 A 特殊试验项目",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-323",
+      "clause_title": "表 D. 0. 1 电力变压器和电抗器交流耐压试验电压值（kV）",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-332",
+      "clause_title": "续表 D. 0. 3",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-335",
+      "clause_title": "附录 E 断路器操动机构的试验",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-336",
+      "clause_title": "表 E. 0. 1 断路器操动机构合闸操作试验电压、液压范围",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-339",
+      "clause_title": "表 E. 0. 2-1 附装失压脱扣器的脱扣试验",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-343",
+      "clause_title": "表 E. 0. 2-2 附装过流脱扣器的脱扣试验",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-345",
+      "clause_title": "表 E. 0. 3-1 直流电磁、永磁或弹簧机构的操动试验",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-349",
+      "clause_title": "表 E. 0. 3-2 液压机构的操动试验",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-354",
+      "clause_title": "表 F 高压电气设备绝缘的工频耐压试验电压",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-358",
+      "clause_title": "续表 F",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-363",
+      "clause_title": "附录 G 电力电缆线路交叉互联系统试验方法和要求",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-364",
+      "clause_title": "G. 0. 4 互联箱试验，应符合下列规定 :",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-379",
+      "clause_title": "表 3 油浸电力变压器绕组绝缘电阻的最低允许值（MΩ）",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-415",
+      "clause_title": "附录 D 电力变压器和电抗器交流耐压试验电压",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.11-2",
+      "clause_title": "10.0.11 考虑到",
+      "requirement_type": "optional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.14-2",
+      "clause_title": "10.0.14 油浸式互感器的密封性能主要是目",
+      "requirement_type": "optional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.3-2",
+      "clause_title": "10.0.3 合格的互感器绝缘电阻均大于1000MΩ，",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.4-2",
+      "clause_title": "10.0.4 考虑到交接试验工作量较大，",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.5-2",
+      "clause_title": "10.0.5 互感器的局部放电水平是反映其绝",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "10.0.6",
+      "clause_title": "10.0.6 对原标准中的互感器交流耐受试验",
+      "requirement_type": "optional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "12.0.3",
+      "clause_title": "12.0.3 每相导电回路的电阻值测量，",
+      "requirement_type": "optional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "12.0.4-2",
+      "clause_title": "12.0.4 本条第3款罐式断路器应进行耐压试验，",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "12.0.5",
+      "clause_title": "12.0.5 断路器均压电容器的试验，应符合下列规定",
+      "requirement_type": "optional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "13.0.6-2",
+      "clause_title": "13.0.6 同本标准第",
+      "requirement_type": "optional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "17.0.2-2",
+      "clause_title": "17.0.2 本条对电缆试验的注意事项作了规",
+      "requirement_type": "optional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "17.0.9",
+      "clause_title": "17.0.9 66kV",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "18.0.5",
+      "clause_title": "18.0.5 并联电容器的交流耐压试验，应符合下列规定",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "18.0.5-2",
+      "clause_title": "18.0.5 参照现行国家标准《标称电压1kV",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "21.0.2-2",
+      "clause_title": "21.0.2 如果不进行器身检查，",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "23.0.3",
+      "clause_title": "23.0.3 动力配电装置的交流耐压试验，应",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "24.0.3",
+      "clause_title": "24.0.3 测量110（66）kV",
+      "requirement_type": "optional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "25.0.3-2",
+      "clause_title": "25.0.3 接地阻抗不满足要求时必须进行场",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "25.0.4",
+      "clause_title": "25.0.4 场区地表电位梯度、接触电位差、",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "26.0.5",
+      "clause_title": "26.0.5 对低压电器动作情况进行检查时，",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.22",
+      "clause_title": "4.0.22 本条在原条款内容上，增加了对200MW",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "4.0.9",
+      "clause_title": "4.0.9 转子绕组交流耐压试验，应符合下列规定",
+      "requirement_type": "optional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "7.0.5",
+      "clause_title": "7.0.5 定",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.10-2",
+      "clause_title": "8.0.10 由于考虑到变压器的选用材料、产",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.13-2",
+      "clause_title": "8.0.13 外施耐压试验用来验证线端和中性",
+      "requirement_type": "optional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "8.0.17-2",
+      "clause_title": "8.0.17 新条文是参照了现行国家标准《电力变压器",
+      "requirement_type": "optional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "9.0.13-2",
+      "clause_title": "9.0.13 测量箱壳表面的温度分布，主要是",
+      "requirement_type": "optional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-219",
+      "clause_title": "4. 0. 22 定子绕组端部动态特性测试，应符合下列规定 :",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-GB501502016",
+      "standard_no": "GB50150-2016",
+      "clause_id": "A-262",
+      "clause_title": "15. 0. 5 绝缘油的试验，应符合下列规定 :",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "10-2",
+      "clause_title": "10 绝缘管型母线",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "11",
+      "clause_title": "11 二次回路",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "12.1",
+      "clause_title": "12.1 框架式并联电容器和交流滤波电容器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "12.2",
+      "clause_title": "12.2 集合式电容器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "12.3",
+      "clause_title": "12.3 断路器断口并联电容器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "12.4",
+      "clause_title": "12.4 并联电容器组用串联电抗器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "12.5",
+      "clause_title": "12.5 并联电容器组用放电线圈",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "13.1",
+      "clause_title": "13.1 无间隙金属氧化物避雷器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "13.2",
+      "clause_title": "13.2 串联间隙金属氧化物避雷器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "14",
+      "clause_title": "14 交联聚乙烯电力电缆线路",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "15",
+      "clause_title": "15 接地装置",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "16.1",
+      "clause_title": "16.1 金属氧化物限压器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "16.2",
+      "clause_title": "16.2 串联电容器组",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "16.3",
+      "clause_title": "16.3 阻尼装置",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "16.4",
+      "clause_title": "16.4 火花间隙及触发控制设备",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "16.5",
+      "clause_title": "16.5 旁路断路器等其他元件",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "17",
+      "clause_title": "17 绝缘子",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "18",
+      "clause_title": "18 输电线路",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "19.1.2",
+      "clause_title": "19.1.2 变压器（电抗器）投运通电前的检验",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "19.1.3",
+      "clause_title": "19.1.3 关于补油或不同牌号油混合使用的规定",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "20",
+      "clause_title": "20 接地电阻器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "35",
+      "clause_title": "35 kV及以下电压等级交联聚乙烯电缆附件中金属层的接地方法 D.1 终端",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "7.1.1",
+      "clause_title": "7.1.1 油浸式电磁式电流互感器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "7.1.3",
+      "clause_title": "7.1.3 干式和浇注式电磁式电流互感器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "7.2.1",
+      "clause_title": "7.2.1 油浸式电磁式电压互感器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "7.2.3",
+      "clause_title": "7.2.3 干式和浇注式电磁式电压互感器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "7.3",
+      "clause_title": "7.3 电容式电压互感器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "7.4",
+      "clause_title": "7.4 电子式互感器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "8.2",
+      "clause_title": "8.2 气体绝缘金属封闭开关设备",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "8.3",
+      "clause_title": "8.3 真空断路器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "8.4",
+      "clause_title": "8.4 高压开关柜",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "8.5",
+      "clause_title": "8.5 隔离开关和接地开关",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "9",
+      "clause_title": "9 套管",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-110",
+      "clause_title": "19.2\\mathbf { S } \\mathbf { F } _ { 6 }气体",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-120",
+      "clause_title": "A.1 合闸操作",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-122",
+      "clause_title": "A.2 脱扣操作",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-135",
+      "clause_title": "B.1.3 试验方案 B.1.3.1 方案 1",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-136",
+      "clause_title": "B.1.3.2 方案 2",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-138",
+      "clause_title": "B.1.3.3 方案 3",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-140",
+      "clause_title": "B.1.3.4 方案 4",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-144",
+      "clause_title": "交叉互联系统试验方法 C.1 交叉互联系统对地绝缘的直流耐压试验",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-145",
+      "clause_title": "C.2 非线性电阻型护层电压限制器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-146",
+      "clause_title": "C.3 互联箱、护层直接接地箱、护层保护接地箱",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-148",
+      "clause_title": "D.2 中间接头",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-20",
+      "clause_title": "7.1.2\\mathbf { S } \\mathbf { F } _ { 6 }电磁式电流互感器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-31",
+      "clause_title": "7.2.2\\mathbf { S } \\mathbf { F } _ { 6 }电磁式电压互感器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-44",
+      "clause_title": "8.1\\mathbf { S F _ { 6 } }断路器",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "6.1",
+      "clause_title": "6.1 油浸式电力变压器（电抗器）",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "6.2",
+      "clause_title": "6.2 干式变压器（电抗器）",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "6.4",
+      "clause_title": "6.4 消弧线圈",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-10",
+      "clause_title": "6.3\\mathbf { S } \\mathbf { F } _ { 6 }气体绝缘电力变压器",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-126",
+      "clause_title": "A.3 模拟操动试验",
+      "requirement_type": "optional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW114472024",
+      "standard_no": "Q/GDW 11447—2024",
+      "clause_id": "A-142",
+      "clause_title": "B.2 试验判据",
+      "requirement_type": "conditional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.10",
+      "clause_title": "4.10 启动验收条件和要求",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.2.1",
+      "clause_title": "4.2.1 资料检查",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.2.1-2",
+      "clause_title": "4.2.1 资料检查",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.2.1-3",
+      "clause_title": "4.2.1 资料检查",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.2.2-2",
+      "clause_title": "4.2.2 现场检查",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.2.2-3",
+      "clause_title": "4.2.2 现场检查",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.2.3-2",
+      "clause_title": "4.2.3 旁站见证",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.2.3-3",
+      "clause_title": "4.2.3 旁站见证",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.2.4",
+      "clause_title": "4.2.4 现场抽检",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.5.1",
+      "clause_title": "4.5.1 关键点验收条件和要求",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.5.1-2",
+      "clause_title": "4.5.1 关键点验收条件和要求",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.6",
+      "clause_title": "4.6 到货验收条件和要求",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.7",
+      "clause_title": "4.7 隐蔽工程验收条件和要求",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.8",
+      "clause_title": "4.8 中间验收条件和要求",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.9",
+      "clause_title": "4.9 竣工（预）验收条件和要求",
+      "requirement_type": "mandatory"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.2.2",
+      "clause_title": "4.2.2 现场检查",
+      "requirement_type": "optional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.2.3",
+      "clause_title": "4.2.3 旁站见证",
+      "requirement_type": "optional"
+    },
+    {
+      "kind": "unmatched",
+      "decision": "",
+      "standard_id": "STD-QGDW1165112017",
+      "standard_no": "Q/GDW 11651.1—2017",
+      "clause_id": "4.3",
+      "clause_title": "4.3 异常处置",
+      "requirement_type": "conditional"
+    }
+  ]
+}

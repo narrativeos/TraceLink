@@ -1,0 +1,30 @@
+{
+  "id": "case-version-equipment",
+  "description": "版本门控·设备不覆盖：标准 covers=[互感器]，报告设备=变压器（归一后不匹配）→ not_applicable（dimension=equipment）",
+  "standard": {
+    "standard_id": "STD-GOLDEN-41",
+    "standard_no": "GB 50150-GOLDEN-41",
+    "standard_name": "设备不覆盖 golden",
+    "version_status": "现行",
+    "scope_metadata": { "covers": ["互感器"], "voltage_class": null },
+    "clauses": [],
+    "chapters": [],
+    "clauseOnto": [],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-GOLDEN-41",
+    "subject": { "适用对象": ["变压器"] },
+    "ontologyEntries": [],
+    "itemOnto": [],
+    "test_items": []
+  },
+  "snapshot": {
+    "concepts": [],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": [],
+    "standard_applicability": { "verdict": "not_applicable", "dimension": "equipment" }
+  }
+}

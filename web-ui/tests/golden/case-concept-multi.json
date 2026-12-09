@@ -1,0 +1,43 @@
+{
+  "id": "case-concept-multi",
+  "description": "概念中介·多概念命中其一：条款标 [c-绝缘电阻, c-直流电阻]，检测项 i1 标 c-直流电阻（命中第二个）→ 候选；i2 标 c-互感器（都不命中）→ 非候选",
+  "standard": {
+    "standard_id": "STD-GOLDEN-23",
+    "standard_no": "GB 50150-GOLDEN-23",
+    "standard_name": "多概念命中 golden",
+    "clauses": [
+      { "clause_id": "1.0.1", "chapter_id": "1", "chapter_title": "1 变压器", "title": "变压器试验", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [],
+    "clauseOnto": [
+      { "clauseId": "1.0.1", "conceptId": "c-绝缘电阻", "conceptName": "绝缘电阻" },
+      { "clauseId": "1.0.1", "conceptId": "c-直流电阻", "conceptName": "直流电阻" }
+    ],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-GOLDEN-23",
+    "subject": {},
+    "ontologyEntries": [],
+    "itemOnto": [
+      { "itemId": "i1", "conceptId": "c-直流电阻", "conceptName": "直流电阻" },
+      { "itemId": "i2", "conceptId": "c-互感器", "conceptName": "互感器" }
+    ],
+    "test_items": [
+      { "item_id": "i1", "name": "直流电阻测试", "test_method": "直流电桥" },
+      { "item_id": "i2", "name": "互感器试验", "test_method": "变比" }
+    ]
+  },
+  "snapshot": {
+    "concepts": [
+      { "id": "c-绝缘电阻", "name": "绝缘电阻", "parentId": null },
+      { "id": "c-直流电阻", "name": "直流电阻", "parentId": null },
+      { "id": "c-互感器", "name": "互感器", "parentId": null }
+    ],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": [],
+    "concept_candidates": { "1.0.1": ["i1"] }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-09-27T01:49:58.077Z",
+  "cases_total": 23,
+  "cases_with_mappings": 3,
+  "total_mappings": 7,
+  "strong_recall": 1,
+  "mandatory_strong_recall": 1,
+  "per_path": {
+    "concept_matched": 0,
+    "keyword": 0.5714285714285714,
+    "vector": 0,
+    "concept": 0.7142857142857143
+  },
+  "fallback_rate": 0,
+  "miss_rate": 0,
+  "scale": {
+    "db": "/Users/futuremeng/Library/Application Support/com.narrativeos.tracelink/tracelink.db",
+    "ontology_concepts": 1041,
+    "concept_relations": 0,
+    "review_concept_links": 0,
+    "clause_relations": 20,
+    "clauses": 835,
+    "clauses_testable": 390,
+    "report_items": 0,
+    "embeddings_by_collection": [
+      {
+        "collection": "concept",
+        "n": 866
+      },
+      {
+        "collection": "clause",
+        "n": 60
+      }
+    ]
+  }
+}

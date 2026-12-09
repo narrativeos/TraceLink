@@ -1,0 +1,35 @@
+{
+  "id": "case-chapter-concept-exclude",
+  "description": "章节门控·概念维度排除：章节声明概念 c-互感器，报告概念 c-变压器，无交集（无向量 soft-pass）→ 概念维度排除",
+  "standard": {
+    "standard_id": "STD-GOLDEN-10",
+    "standard_no": "GB 50150-GOLDEN-10",
+    "standard_name": "章节概念维度排除 golden",
+    "clauses": [
+      { "clause_id": "1.0.1", "chapter_id": "1", "chapter_title": "1 互感器", "title": "互感器试验", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [
+      { "chapterId": "1", "title": "互感器", "scope": "本章适用于互感器", "scopeSource": "declared", "concepts": [{ "conceptId": "c-互感器" }] }
+    ],
+    "clauseOnto": [],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-GOLDEN-10",
+    "subject": { "适用对象": ["变压器"] },
+    "ontologyEntries": [{ "conceptId": "c-变压器", "propertyId": null }],
+    "itemOnto": [],
+    "test_items": []
+  },
+  "snapshot": {
+    "concepts": [
+      { "id": "c-互感器", "name": "互感器", "parentId": null },
+      { "id": "c-变压器", "name": "变压器", "parentId": null }
+    ],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": ["1"],
+    "excluded_dimensions": { "1": "concept" }
+  }
+}

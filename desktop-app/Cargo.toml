@@ -1,0 +1,50 @@
+[package]
+name = "tracelink"
+version = "0.1.0"
+description = "TraceLink · 标准-报告双向对齐检验引擎"
+authors = ["narrativeos"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+# 二进制名 = Dock/活动监视器显示名（dev 模式直接显示可执行文件名）
+[[bin]]
+name = "TraceLink"
+path = "src/main.rs"
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "tracelink_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { workspace = true }
+
+[dependencies]
+trace-core = { workspace = true }
+tauri = { workspace = true }
+tauri-plugin-opener = { workspace = true }
+tauri-plugin-dialog = { workspace = true }
+serde = { workspace = true }
+# preserve_order：JSON 对象保持插入序（对齐前端 JS Object.entries 语义；
+# 适用性 reason / 门控 reason 等字符串拼接依赖维度顺序，P5-C2 移植需要）
+serde_json = { workspace = true }
+regex = { workspace = true }
+# WP-38 审计链的行哈希。选用 0.10 是因为它已在 Cargo.lock 的传递依赖里
+# （tauri / zen-engine 侧），不引入新的下载源，也不给信任链再加一层供应链。
+sha2 = { workspace = true }
+rusqlite = { workspace = true }
+# WP-32 密钥入 OS 钥匙串（跨平台：macOS Keychain / Windows 凭据管理器 / Linux Secret Service）。
+# 满足 D-3 跨平台承诺（不用 macOS 专用 security-framework）。API key / 签名私钥不再落明文 SQLite。
+keyring = { workspace = true }
+chrono = { workspace = true }
+ureq = { workspace = true }
+# Zen 规则引擎（gorules/zen）：检验判定规则以 JDM 决策表存储，确定性微秒级求值
+zen-engine = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "test-util"] }
+

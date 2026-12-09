@@ -1,0 +1,42 @@
+{
+  "id": "case-concept-lateral-measures",
+  "description": "概念中介·横向 measures：条款标 c-绝缘电阻，检测项标 c-兆欧表（兆欧表 measures 绝缘电阻）→ 横向关系召回为候选",
+  "standard": {
+    "standard_id": "STD-GOLDEN-21",
+    "standard_no": "GB 50150-GOLDEN-21",
+    "standard_name": "横向 measures golden",
+    "clauses": [
+      { "clause_id": "1.0.1", "chapter_id": "1", "chapter_title": "1 绝缘电阻", "title": "绝缘电阻试验", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [],
+    "clauseOnto": [
+      { "clauseId": "1.0.1", "conceptId": "c-绝缘电阻", "conceptName": "绝缘电阻" }
+    ],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-GOLDEN-21",
+    "subject": {},
+    "ontologyEntries": [],
+    "itemOnto": [
+      { "itemId": "i1", "conceptId": "c-兆欧表", "conceptName": "兆欧表" }
+    ],
+    "test_items": [
+      { "item_id": "i1", "name": "绝缘电阻测量", "test_method": "兆欧表" }
+    ]
+  },
+  "snapshot": {
+    "concepts": [
+      { "id": "c-绝缘电阻", "name": "绝缘电阻", "parentId": null },
+      { "id": "c-兆欧表", "name": "兆欧表", "parentId": null }
+    ],
+    "relations": [
+      { "fromConceptId": "c-兆欧表", "toConceptId": "c-绝缘电阻", "relation": "measures" }
+    ],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": [],
+    "concept_candidates": { "1.0.1": ["i1"] }
+  }
+}

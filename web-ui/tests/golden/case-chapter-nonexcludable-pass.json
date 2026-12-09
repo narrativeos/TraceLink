@@ -1,0 +1,31 @@
+{
+  "id": "case-chapter-nonexcludable-pass",
+  "description": "章节门控·非可排除设备放行：章节指向「绝缘油」（材料，不在 EXCLUDABLE_EQUIPMENT 白名单）→ 设备维度放行，不删对多类设备都相关的章节",
+  "standard": {
+    "standard_id": "STD-GOLDEN-12",
+    "standard_no": "GB 50150-GOLDEN-12",
+    "standard_name": "非可排除设备放行 golden",
+    "clauses": [
+      { "clause_id": "1.0.1", "chapter_id": "1", "chapter_title": "1 绝缘油", "title": "绝缘油试验", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [
+      { "chapterId": "1", "title": "绝缘油", "scope": "本章适用于绝缘油", "scopeSource": "declared", "concepts": [] }
+    ],
+    "clauseOnto": [],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-GOLDEN-12",
+    "subject": { "适用对象": ["变压器"] },
+    "ontologyEntries": [],
+    "itemOnto": [],
+    "test_items": []
+  },
+  "snapshot": {
+    "concepts": [],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": []
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "case-ref-diamond",
+  "description": "引用链·菱形引用：A→B、A→C、B→D、C→D，A 匹配 → B/C 由 A 覆盖，D 由先到路径 B 覆盖（不重复覆盖）",
+  "standard": {
+    "standard_id": "STD-GOLDEN-31",
+    "standard_no": "GB 50150-GOLDEN-31",
+    "standard_name": "菱形引用 golden",
+    "clauses": [
+      { "clause_id": "1.0.1", "chapter_id": "1", "chapter_title": "1 总则", "title": "A", "is_testable_item": true, "requirement_type": "mandatory" },
+      { "clause_id": "1.0.2", "chapter_id": "1", "chapter_title": "1 总则", "title": "B", "is_testable_item": true, "requirement_type": "mandatory" },
+      { "clause_id": "1.0.3", "chapter_id": "1", "chapter_title": "1 总则", "title": "C", "is_testable_item": true, "requirement_type": "mandatory" },
+      { "clause_id": "1.0.4", "chapter_id": "1", "chapter_title": "1 总则", "title": "D", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [],
+    "clauseOnto": [],
+    "clauseRefs": [
+      { "fromClauseId": "1.0.1", "toClauseId": "1.0.2", "relation": "references" },
+      { "fromClauseId": "1.0.1", "toClauseId": "1.0.3", "relation": "references" },
+      { "fromClauseId": "1.0.2", "toClauseId": "1.0.4", "relation": "references" },
+      { "fromClauseId": "1.0.3", "toClauseId": "1.0.4", "relation": "references" }
+    ]
+  },
+  "report": {
+    "report_id": "R-GOLDEN-31",
+    "subject": {},
+    "ontologyEntries": [],
+    "itemOnto": [],
+    "test_items": []
+  },
+  "snapshot": {
+    "concepts": [],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": [],
+    "assumed_matched": ["1.0.1"],
+    "covered_clauses": { "1.0.2": "1.0.1", "1.0.3": "1.0.1", "1.0.4": "1.0.2" }
+  }
+}

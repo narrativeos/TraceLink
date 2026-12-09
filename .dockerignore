@@ -1,0 +1,15 @@
+# 构建产物与依赖（Dockerfile 内重新构建）
+target/
+web-ui/dist/
+web-ui/node_modules/
+node_modules/
+desktop-app/*
+!desktop-app/Cargo.toml
+src-tauri/
+# 本地数据不入库不镜像
+*.db
+*.db-wal
+*.db-shm
+# 文档与设计稿（不影响构建）
+*.md
+!README.md

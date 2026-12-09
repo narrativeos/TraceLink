@@ -1,0 +1,42 @@
+[workspace]
+resolver = "2"
+members = [
+    "trace-core",
+    "desktop-app",
+    "api-server",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/narrativeos/TraceLink"
+
+[workspace.dependencies]
+# 内部 crate
+trace-core = { path = "trace-core" }
+
+# 第三方（版本与拆分前单 crate 一致，WP-1 不动依赖面）
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+regex = "1"
+sha2 = "0.10"
+rusqlite = { version = "0.31", features = ["bundled"] }
+keyring = "3"
+chrono = "0.4"
+ureq = { version = "2", features = ["json"] }
+zen-engine = "2"
+tokio = { version = "1", features = ["rt"] }
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-build = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+axum = { version = "0.8", features = ["macros"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["cors", "fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+futures-util = "0.3"
+
+[profile.release]
+strip = true

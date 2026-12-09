@@ -1,0 +1,31 @@
+{
+  "id": "case-chapter-no-subject-pass",
+  "description": "章节门控·无 subject 设备放行：报告无「适用对象」设备 → 设备维度整体跳过（放行），不因缺设备误删章节",
+  "standard": {
+    "standard_id": "STD-GOLDEN-14",
+    "standard_no": "GB 50150-GOLDEN-14",
+    "standard_name": "无 subject 设备放行 golden",
+    "clauses": [
+      { "clause_id": "1.0.1", "chapter_id": "1", "chapter_title": "1 断路器", "title": "断路器试验", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [
+      { "chapterId": "1", "title": "断路器", "scope": "本章适用于断路器", "scopeSource": "declared", "concepts": [] }
+    ],
+    "clauseOnto": [],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-GOLDEN-14",
+    "subject": {},
+    "ontologyEntries": [],
+    "itemOnto": [],
+    "test_items": []
+  },
+  "snapshot": {
+    "concepts": [],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": []
+  }
+}

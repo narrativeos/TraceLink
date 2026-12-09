@@ -1,0 +1,42 @@
+{
+  "id": "case-concept-ancestor",
+  "description": "概念祖孙关系回归：条款标 c-变压器（父），检测项标 c-油浸式（子）→ 候选；c-互感器（无关）→ 非候选",
+  "standard": {
+    "standard_id": "STD-GOLDEN-4",
+    "standard_no": "GB 50150-GOLDEN-4",
+    "standard_name": "概念祖孙关系 golden",
+    "clauses": [
+      { "clause_id": "1.0.1", "chapter_id": "1", "chapter_title": "1 变压器", "title": "变压器试验", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [],
+    "clauseOnto": [
+      { "clauseId": "1.0.1", "conceptId": "c-变压器", "conceptName": "变压器" }
+    ],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-GOLDEN-4",
+    "subject": {},
+    "ontologyEntries": [],
+    "itemOnto": [
+      { "itemId": "i1", "conceptId": "c-油浸式", "conceptName": "油浸式变压器" },
+      { "itemId": "i2", "conceptId": "c-互感器", "conceptName": "互感器" }
+    ],
+    "test_items": [
+      { "item_id": "i1", "name": "油浸式变压器试验", "test_method": "绝缘电阻" },
+      { "item_id": "i2", "name": "互感器试验", "test_method": "变比" }
+    ]
+  },
+  "snapshot": {
+    "concepts": [
+      { "id": "c-变压器", "name": "变压器", "parentId": null },
+      { "id": "c-油浸式", "name": "油浸式变压器", "parentId": "c-变压器" },
+      { "id": "c-互感器", "name": "互感器", "parentId": null }
+    ],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": [],
+    "concept_candidates": { "1.0.1": ["i1"] }
+  }
+}

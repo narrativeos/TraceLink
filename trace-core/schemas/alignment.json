@@ -1,0 +1,596 @@
+{
+  "clauseMatch": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "matches": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "item_id": {
+              "type": "string"
+            },
+            "matched": {
+              "type": "boolean"
+            },
+            "match_type": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "exact",
+                    "semantic",
+                    "partial"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "exact=名称高度一致；semantic=语义等价；partial=部分覆盖；不匹配时 null"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ]
+            },
+            "similarity_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "name_similarity": {
+              "type": "string",
+              "description": "名称相似性描述"
+            },
+            "keyword_overlap": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "重叠关键词"
+            },
+            "reason": {
+              "type": "string",
+              "description": "判定依据"
+            }
+          },
+          "required": [
+            "item_id",
+            "matched",
+            "match_type",
+            "confidence",
+            "similarity_score",
+            "name_similarity",
+            "keyword_overlap",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "description": "对每个候选项的判定，与候选列表一一对应"
+      }
+    },
+    "required": [
+      "matches"
+    ],
+    "additionalProperties": false
+  },
+  "matchJudgment": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "item_id": {
+        "type": "string"
+      },
+      "matched": {
+        "type": "boolean"
+      },
+      "match_type": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "exact",
+              "semantic",
+              "partial"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "exact=名称高度一致；semantic=语义等价；partial=部分覆盖；不匹配时 null"
+      },
+      "confidence": {
+        "type": "string",
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ]
+      },
+      "similarity_score": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "name_similarity": {
+        "type": "string",
+        "description": "名称相似性描述"
+      },
+      "keyword_overlap": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "重叠关键词"
+      },
+      "reason": {
+        "type": "string",
+        "description": "判定依据"
+      }
+    },
+    "required": [
+      "item_id",
+      "matched",
+      "match_type",
+      "confidence",
+      "similarity_score",
+      "name_similarity",
+      "keyword_overlap",
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "checkPlanLLM": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "checks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "check_type": {
+              "type": "string",
+              "enum": [
+                "限值比对",
+                "方法检查"
+              ]
+            },
+            "limit_text": {
+              "type": "string",
+              "description": "限值/要求原文（逐字引用）"
+            },
+            "spec": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "type": "string",
+                      "enum": [
+                        "<=",
+                        ">=",
+                        "range"
+                      ],
+                      "description": "比较算子；range=区间 [min,max]"
+                    },
+                    "value": {
+                      "description": "阈值（op 为 <=/>= 时）",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "unit": {
+                      "description": "阈值单位（须与实测值单位体系一致，如 % / MΩ / ℃）",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "min": {
+                      "description": "区间下限（op=range 时）",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "max": {
+                      "description": "区间上限（op=range 时）",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "scope": {
+                      "type": "string",
+                      "enum": [
+                        "single",
+                        "all_rows",
+                        "group",
+                        "derived"
+                      ],
+                      "description": "single=单值比对；all_rows=逐行比对；group=分组后组内计算；derived=先算派生量再比对"
+                    },
+                    "group_by": {
+                      "description": "分组维度（scope=group 时），如 [\"tap\"]",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "derive": {
+                      "description": "派生量定义（scope=group/derived 时）",
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "phase_spread_pct",
+                            "ratio",
+                            "max",
+                            "min",
+                            "avg"
+                          ],
+                          "description": "phase_spread_pct=组内极差/均值×100；ratio=比值（需 num/den）；max/min/avg=极值/均值"
+                        },
+                        "num": {
+                          "description": "ratio 分子行定位（label 可加 time 如 60s）",
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string"
+                                },
+                                "time": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "den": {
+                          "description": "ratio 分母行定位",
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string"
+                                },
+                                "time": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "filter": {
+                      "description": "行选择（表格哪些行参与判定）",
+                      "type": "object",
+                      "properties": {
+                        "dim": {
+                          "description": "按维度筛选，如 side",
+                          "type": "string"
+                        },
+                        "in": {
+                          "description": "维度允许值，如 [\"高压侧\"]",
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "labelIncludes": {
+                          "description": "按行 label 包含筛选，如 误差",
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "expect": {
+                      "description": "完备性要求（条款明确要求覆盖全部某维度时）",
+                      "type": "object",
+                      "properties": {
+                        "dim": {
+                          "type": "string",
+                          "description": "完备性维度，如 tap"
+                        },
+                        "values": {
+                          "type": "array",
+                          "items": {
+                            "type": [
+                              "string",
+                              "number"
+                            ]
+                          },
+                          "description": "应覆盖的维度值列表"
+                        }
+                      },
+                      "required": [
+                        "dim",
+                        "values"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "value",
+                    "unit",
+                    "min",
+                    "max",
+                    "scope"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "可执行判定规格；无法可靠抽取时填 null（宁缺毋错，由 LLM 执行器判定）"
+            }
+          },
+          "required": [
+            "check_type",
+            "limit_text",
+            "spec"
+          ],
+          "additionalProperties": false
+        },
+        "description": "检验项列表：每条数值限值一个限值比对，方法要求明确时加方法检查"
+      },
+      "plan_confidence": {
+        "type": "string",
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ],
+        "description": "方案整体置信度（spec 抽取把握）"
+      }
+    },
+    "required": [
+      "checks",
+      "plan_confidence"
+    ],
+    "additionalProperties": false
+  },
+  "checks": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "checks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "check_type": {
+              "type": "string",
+              "enum": [
+                "限值比对",
+                "方法检查",
+                "内部逻辑"
+              ]
+            },
+            "result": {
+              "type": "string",
+              "enum": [
+                "pass",
+                "fail",
+                "borderline",
+                "pending",
+                "na"
+              ],
+              "description": "pass=合规；fail=超标/错误；borderline=临界；pending=无法核验（如数据另附）；na=不适用"
+            },
+            "borderline": {
+              "type": "boolean"
+            },
+            "measured": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "判定所用的关键实测值 {参数: 值}"
+            },
+            "limit": {
+              "description": "所用判定口径",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "note": {
+              "description": "判定说明（温度折算、替代口径、另附数据等）",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "standard_ref": {
+              "description": "如『GB 50150-2016 第8.0.4条』",
+              "type": "string"
+            },
+            "report_ref": {
+              "description": "如『报告 3 节 P.2』",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "check_type",
+            "result",
+            "borderline",
+            "measured",
+            "limit",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "description": "该映射的校验结果（限值比对 + 方法检查）"
+      }
+    },
+    "required": [
+      "checks"
+    ],
+    "additionalProperties": false
+  },
+  "internalLogic": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "conclusion_vs_data": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "consistent",
+              "warning"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "note"
+        ],
+        "additionalProperties": false,
+        "description": "报告总体结论 vs 实测数据/校验结果"
+      },
+      "declared_vs_actual": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "consistent",
+              "warning"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "note"
+        ],
+        "additionalProperties": false,
+        "description": "报告声明执行的标准 vs 实际覆盖的试验项目"
+      },
+      "front_vs_back": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "consistent",
+              "warning"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "note"
+        ],
+        "additionalProperties": false,
+        "description": "首页/结论页 vs 数据页项目清单"
+      }
+    },
+    "required": [
+      "conclusion_vs_data",
+      "declared_vs_actual",
+      "front_vs_back"
+    ],
+    "additionalProperties": false
+  },
+  "summary": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "overall_conclusion": {
+        "type": "string",
+        "description": "整体结论：统计 + 关键问题 + 是否需人工终审"
+      },
+      "confidence": {
+        "type": "string",
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ]
+      },
+      "evidence_chains": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "clause": {
+              "type": "string",
+              "description": "标准条款定位，如『GB 50150-2016 第8.0.15条』"
+            },
+            "report_item": {
+              "type": "string",
+              "description": "对应报告项（未覆盖时写『（报告未覆盖）…』）"
+            },
+            "finding": {
+              "type": "string",
+              "description": "发现说明"
+            }
+          },
+          "required": [
+            "clause",
+            "report_item",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "description": "最重要的问题证据链，最多 5 条"
+      }
+    },
+    "required": [
+      "overall_conclusion",
+      "confidence",
+      "evidence_chains"
+    ],
+    "additionalProperties": false
+  }
+}

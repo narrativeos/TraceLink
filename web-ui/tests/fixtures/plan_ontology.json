@@ -1,0 +1,501 @@
+{
+  "//": "本体标引规划的跨语言契约真值。规划器全仓只有一份（Rust src-tauri/src/import/scope.rs::plan_ontology），前端经 tauri 命令 plan_scope_ontology 取结果后落库；本文件由两侧各自读取：Rust 侧 tests 直接跑 cases/ids/key 三段，JS 侧 tests/test-plan-ontology-contract.mjs 跑自己仍在用的 ids/key 并断言前端不得复活规划器。改本文件任一条，两侧测试同时变红；改任一侧实现而不改本文件，该侧变红。",
+  "//ids": "conceptId/propertyId（JS src/ontology/plan.js）↔ concept_id/property_id（Rust import/scope.rs::derive_id）。权威口径 = Rust 的逐字符映射 + trim_matches：非 [A-Za-z0-9\\u4e00-\\u9fa5] 的每个字符各变成一个 '-'（**不折叠连续分隔符**），再剥掉首尾**所有** '-'，最后小写。JS 旧实现把连续分隔符折叠成一个、且首尾只剥一个（/^-/ 与 /-$/ 在 g 下各只命中一次），同一概念名会派生出两个 id ⇒ 本体里长出重复节点。",
+  "//key": "normalizeConceptKey（JS src/ontology/ontology.js）↔ normalize_concept_key（Rust import/scope.rs）。删除集合必须逐字符一致：空白、\\u00A0、·、-、_、—、~、～、(、)、（、），再小写。此函数是概念对齐的判据，两侧不一致 = 同一对名字一侧认同一侧不认。",
+  "//canonical": "规划输出（toUpsert/properties/entries/relations）的收敛口径：① 概念名 trim 后为空 → 跳过（不建 id 为 'c-' 的垃圾节点）；② 新概念固定七键 id/name/parentId/kind/aliases/description/source，kind 缺省 'equipment'、aliases 缺省 []、description 缺省 null；③ 已有概念**原样回写**（aliases 保持 DB 读出的 JSON 字符串形态，不重新序列化）；④ 是否进 toUpsert = 新建 ∨ 本次给了非空 parent 名 ∨ 补了 description；⑤ 属性名 trim 后为空 → 跳过，valueType 缺省 'text'；⑥ entries = 先「第一个概念 × 属性」的属性条目，再按**输入顺序**给未被属性覆盖的概念补纯概念条目（同 id 去重）——Rust 旧实现用 HashMap 迭代兜底条目，**输出顺序不确定**，一并结清；⑦ 关系两端解析不到 → 建占位概念（source=llm，待人工确认）并保留关系（ONTOLOGY_GOVERNANCE_DESIGN M4 P0 的决定），带 confidence=0.7 / source='llm'；非法类型在解析前丢弃、空端点名整条丢弃（另一端也不建占位）、自环丢弃。",
+  "//known_conservatism": "① 属性条目一律挂在**第一个被处理的概念**上，即使第一个是复用的上位概念（如「电力」），这是两侧一致的既有设计而非笔误，本文件用例 1 把它钉住；② scope 提供的 aliases 不会合并进**已有**概念（只在新概念上生效）；③ Rust 的 plan 另外兼容 parent_id 蛇形拼写（其内部调用方给的就是蛇形），本文件只喂前端命令实际交付的驼峰形态，蛇形由 Rust 侧自己的单测覆盖。",
+  "ids": [
+    { "name": "油浸式变压器", "conceptId": "c-油浸式变压器", "propertyId": "p-油浸式变压器" },
+    { "name": "GB/T 1094.1", "conceptId": "c-gb-t-1094-1", "propertyId": "p-gb-t-1094-1" },
+    { "name": "油浸式  变压器", "conceptId": "c-油浸式--变压器", "propertyId": "p-油浸式--变压器" },
+    { "name": "A--B", "conceptId": "c-a--b", "propertyId": "p-a--b" },
+    { "name": "  变压器  ", "conceptId": "c-变压器", "propertyId": "p-变压器" },
+    { "name": "110kV（主变）", "conceptId": "c-110kv-主变", "propertyId": "p-110kv-主变" },
+    { "name": "Ｑ／Ｗ 15", "conceptId": "c-15", "propertyId": "p-15" },
+    { "name": "有载 - 分接开关", "conceptId": "c-有载---分接开关", "propertyId": "p-有载---分接开关" },
+    { "name": "有载分接开关 Ⅱ", "conceptId": "c-有载分接开关", "propertyId": "p-有载分接开关" }
+  ],
+  "key": [
+    { "name": "主 变", "expect": "主变" },
+    { "name": "油浸式-变压器", "expect": "油浸式变压器" },
+    { "name": "（主变）", "expect": "主变" },
+    { "name": "GB_T 1094", "expect": "gbt1094" },
+    { "name": "ABC—～~·", "expect": "abc" },
+    { "name": " 电力  ", "expect": "电力" },
+    { "name": "有载分接开关（Ⅱ）", "expect": "有载分接开关ⅱ" },
+    { "name": "", "expect": "" }
+  ],
+  "cases": [
+    {
+      "name": "new_concepts_parent_property",
+      "existing": [],
+      "scope": {
+        "concepts": [
+          { "name": "电力", "parentId": null, "kind": "system", "aliases": [] },
+          {
+            "name": "油浸式变压器",
+            "parentId": "电力",
+            "kind": "equipment",
+            "aliases": ["主变"],
+            "description": "油浸绝缘冷却的变压器"
+          }
+        ],
+        "properties": [
+          { "name": "电压等级", "value": "110kV及以下", "valueType": "ordered_enum", "unit": "kV" }
+        ]
+      },
+      "expect": {
+        "toUpsert": [
+          {
+            "id": "c-电力",
+            "name": "电力",
+            "parentId": null,
+            "kind": "system",
+            "aliases": [],
+            "description": null,
+            "source": "llm"
+          },
+          {
+            "id": "c-油浸式变压器",
+            "name": "油浸式变压器",
+            "parentId": "c-电力",
+            "kind": "equipment",
+            "aliases": ["主变"],
+            "description": "油浸绝缘冷却的变压器",
+            "source": "llm"
+          }
+        ],
+        "properties": [
+          {
+            "id": "p-电压等级",
+            "name": "电压等级",
+            "valueType": "ordered_enum",
+            "values": null,
+            "unit": "kV",
+            "source": "llm"
+          }
+        ],
+        "entries": [
+          {
+            "conceptId": "c-电力",
+            "propertyId": "p-电压等级",
+            "propertyValue": "110kV及以下"
+          },
+          {
+            "conceptId": "c-油浸式变压器",
+            "propertyId": null,
+            "propertyValue": null
+          }
+        ],
+        "relations": []
+      }
+    },
+    {
+      "name": "reuse_existing_untouched",
+      "existing": [
+        {
+          "id": "c-电力",
+          "name": "电力",
+          "aliases": "[]",
+          "parentId": null,
+          "kind": "system",
+          "description": null,
+          "source": "llm"
+        }
+      ],
+      "scope": { "concepts": [{ "name": "电力", "kind": "system" }], "properties": [] },
+      "expect": {
+        "toUpsert": [],
+        "properties": [],
+        "entries": [
+          { "conceptId": "c-电力", "propertyId": null, "propertyValue": null }
+        ],
+        "relations": []
+      }
+    },
+    {
+      "name": "alias_reuse_resolves_existing_id",
+      "existing": [
+        {
+          "id": "c-主变",
+          "name": "主变",
+          "aliases": "[\"变压器\"]",
+          "parentId": null,
+          "kind": "equipment",
+          "description": null,
+          "source": "llm"
+        }
+      ],
+      "scope": { "concepts": [{ "name": "变压器", "kind": "equipment" }], "properties": [] },
+      "expect": {
+        "toUpsert": [],
+        "properties": [],
+        "entries": [
+          { "conceptId": "c-主变", "propertyId": null, "propertyValue": null }
+        ],
+        "relations": []
+      }
+    },
+    {
+      "name": "unresolvable_parent_inserts_intermediate",
+      "existing": [
+        {
+          "id": "c-设备",
+          "name": "设备",
+          "aliases": "[]",
+          "parentId": null,
+          "kind": "equipment",
+          "description": null,
+          "source": "llm"
+        },
+        {
+          "id": "c-绕组",
+          "name": "绕组",
+          "aliases": "[]",
+          "parentId": "c-设备",
+          "kind": "equipment",
+          "description": null,
+          "source": "llm"
+        }
+      ],
+      "scope": {
+        "concepts": [{ "name": "绕组", "parentId": "部件", "kind": "equipment" }],
+        "properties": []
+      },
+      "expect": {
+        "toUpsert": [
+          {
+            "id": "c-部件",
+            "name": "部件",
+            "parentId": "c-设备",
+            "kind": "equipment",
+            "aliases": [],
+            "description": null,
+            "source": "llm"
+          },
+          {
+            "id": "c-绕组",
+            "name": "绕组",
+            "aliases": "[]",
+            "parentId": "c-部件",
+            "kind": "equipment",
+            "description": null,
+            "source": "llm"
+          }
+        ],
+        "properties": [],
+        "entries": [
+          { "conceptId": "c-绕组", "propertyId": null, "propertyValue": null }
+        ],
+        "relations": []
+      }
+    },
+    {
+      "name": "cycle_guard_rejects_descendant_as_parent",
+      "existing": [
+        {
+          "id": "c-电力",
+          "name": "电力",
+          "aliases": "[]",
+          "parentId": null,
+          "kind": "system",
+          "description": null,
+          "source": "llm"
+        },
+        {
+          "id": "c-变压器",
+          "name": "变压器",
+          "aliases": "[]",
+          "parentId": "c-电力",
+          "kind": "equipment",
+          "description": null,
+          "source": "llm"
+        }
+      ],
+      "scope": {
+        "concepts": [{ "name": "电力", "parentId": "变压器", "kind": "system" }],
+        "properties": []
+      },
+      "expect": {
+        "toUpsert": [
+          {
+            "id": "c-电力",
+            "name": "电力",
+            "aliases": "[]",
+            "parentId": null,
+            "kind": "system",
+            "description": null,
+            "source": "llm"
+          }
+        ],
+        "properties": [],
+        "entries": [
+          { "conceptId": "c-电力", "propertyId": null, "propertyValue": null }
+        ],
+        "relations": []
+      }
+    },
+    {
+      "name": "relation_endpoints_get_placeholders",
+      "existing": [
+        {
+          "id": "c-变压器",
+          "name": "变压器",
+          "aliases": "[]",
+          "parentId": null,
+          "kind": "equipment",
+          "description": null,
+          "source": "llm"
+        },
+        {
+          "id": "c-绕组",
+          "name": "绕组",
+          "aliases": "[]",
+          "parentId": null,
+          "kind": "equipment",
+          "description": null,
+          "source": "llm"
+        }
+      ],
+      "scope": {
+        "concepts": [],
+        "properties": [],
+        "relations": [
+          { "from": "绕组", "to": "变压器", "type": "part_of" },
+          { "from": "变压器", "to": "变压器", "type": "part_of" },
+          { "from": "绕组", "to": "不存在", "type": "related_to" },
+          { "from": "幽灵", "to": "绕组", "type": "belongs_to" },
+          { "from": "甲", "to": "乙", "type": "related_to" },
+          { "from": "", "to": "丙", "type": "related_to" }
+        ]
+      },
+      "expect": {
+        "toUpsert": [
+          {
+            "id": "c-不存在",
+            "name": "不存在",
+            "parentId": null,
+            "kind": "equipment",
+            "aliases": [],
+            "description": null,
+            "source": "llm"
+          },
+          {
+            "id": "c-甲",
+            "name": "甲",
+            "parentId": null,
+            "kind": "equipment",
+            "aliases": [],
+            "description": null,
+            "source": "llm"
+          },
+          {
+            "id": "c-乙",
+            "name": "乙",
+            "parentId": null,
+            "kind": "equipment",
+            "aliases": [],
+            "description": null,
+            "source": "llm"
+          }
+        ],
+        "properties": [],
+        "entries": [],
+        "relations": [
+          {
+            "fromConceptId": "c-绕组",
+            "toConceptId": "c-变压器",
+            "relation": "part_of",
+            "confidence": 0.9,
+            "source": "llm"
+          },
+          {
+            "fromConceptId": "c-绕组",
+            "toConceptId": "c-不存在",
+            "relation": "related_to",
+            "confidence": 0.6,
+            "source": "llm"
+          },
+          {
+            "fromConceptId": "c-甲",
+            "toConceptId": "c-乙",
+            "relation": "related_to",
+            "confidence": 0.6,
+            "source": "llm"
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty_name_and_blank_property_skipped",
+      "existing": [],
+      "scope": {
+        "concepts": [
+          { "name": "", "kind": "equipment" },
+          { "name": "变压器", "kind": "equipment", "aliases": [] }
+        ],
+        "properties": [
+          { "name": "  ", "value": "x", "valueType": "text" },
+          { "name": " 电压等级 ", "value": "220kV", "valueType": "text", "unit": "kV" }
+        ]
+      },
+      "expect": {
+        "toUpsert": [
+          {
+            "id": "c-变压器",
+            "name": "变压器",
+            "parentId": null,
+            "kind": "equipment",
+            "aliases": [],
+            "description": null,
+            "source": "llm"
+          }
+        ],
+        "properties": [
+          {
+            "id": "p-电压等级",
+            "name": "电压等级",
+            "valueType": "text",
+            "values": null,
+            "unit": "kV",
+            "source": "llm"
+          }
+        ],
+        "entries": [
+          {
+            "conceptId": "c-变压器",
+            "propertyId": "p-电压等级",
+            "propertyValue": "220kV"
+          }
+        ],
+        "relations": []
+      }
+    },
+    {
+      "name": "duplicate_concept_resolved_twice_emits_one_entry",
+      "existing": [
+        {
+          "id": "c-主变",
+          "name": "主变",
+          "aliases": "[\"变压器\"]",
+          "parentId": null,
+          "kind": "equipment",
+          "description": null,
+          "source": "llm"
+        }
+      ],
+      "scope": {
+        "concepts": [
+          { "name": "主变", "kind": "equipment" },
+          { "name": "变压器", "kind": "equipment" }
+        ],
+        "properties": []
+      },
+      "expect": {
+        "toUpsert": [],
+        "properties": [],
+        "entries": [
+          { "conceptId": "c-主变", "propertyId": null, "propertyValue": null }
+        ],
+        "relations": []
+      }
+    },
+    {
+      "name": "description_backfill_on_existing_concept",
+      "existing": [
+        {
+          "id": "c-油浸式变压器",
+          "name": "油浸式变压器",
+          "aliases": "[]",
+          "parentId": null,
+          "kind": "equipment",
+          "description": null,
+          "source": "llm"
+        }
+      ],
+      "scope": {
+        "concepts": [
+          {
+            "name": "油浸式变压器",
+            "kind": "equipment",
+            "description": "油浸绝缘冷却的变压器"
+          }
+        ],
+        "properties": []
+      },
+      "expect": {
+        "toUpsert": [
+          {
+            "id": "c-油浸式变压器",
+            "name": "油浸式变压器",
+            "aliases": "[]",
+            "parentId": null,
+            "kind": "equipment",
+            "description": "油浸绝缘冷却的变压器",
+            "source": "llm"
+          }
+        ],
+        "properties": [],
+        "entries": [
+          {
+            "conceptId": "c-油浸式变压器",
+            "propertyId": null,
+            "propertyValue": null
+          }
+        ],
+        "relations": []
+      }
+    },
+    {
+      "name": "properties_without_concepts_register_but_do_not_index",
+      "existing": [],
+      "scope": {
+        "concepts": [],
+        "properties": [{ "name": "湿度", "value": "≤60%", "valueType": "text" }],
+        "relations": [{ "from": "甲", "to": "乙", "type": "related_to" }]
+      },
+      "expect": {
+        "toUpsert": [
+          {
+            "id": "c-甲",
+            "name": "甲",
+            "parentId": null,
+            "kind": "equipment",
+            "aliases": [],
+            "description": null,
+            "source": "llm"
+          },
+          {
+            "id": "c-乙",
+            "name": "乙",
+            "parentId": null,
+            "kind": "equipment",
+            "aliases": [],
+            "description": null,
+            "source": "llm"
+          }
+        ],
+        "properties": [
+          {
+            "id": "p-湿度",
+            "name": "湿度",
+            "valueType": "text",
+            "values": null,
+            "unit": null,
+            "source": "llm"
+          }
+        ],
+        "entries": [],
+        "relations": [
+          {
+            "fromConceptId": "c-甲",
+            "toConceptId": "c-乙",
+            "relation": "related_to",
+            "confidence": 0.6,
+            "source": "llm"
+          }
+        ]
+      }
+    }
+  ]
+}

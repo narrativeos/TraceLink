@@ -1,0 +1,29 @@
+{
+  "id": "case-version-repealed",
+  "description": "版本门控·废止排除：标准 version_status=已废止 → not_applicable（dimension=version），即使无 scope_metadata 也排除",
+  "standard": {
+    "standard_id": "STD-GOLDEN-40",
+    "standard_no": "GB 50150-2006-GOLDEN",
+    "standard_name": "废止标准 golden",
+    "version_status": "已废止",
+    "clauses": [],
+    "chapters": [],
+    "clauseOnto": [],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-GOLDEN-40",
+    "subject": { "适用对象": ["变压器"] },
+    "ontologyEntries": [],
+    "itemOnto": [],
+    "test_items": []
+  },
+  "snapshot": {
+    "concepts": [],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": [],
+    "standard_applicability": { "verdict": "not_applicable", "dimension": "version" }
+  }
+}

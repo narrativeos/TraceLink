@@ -1,0 +1,32 @@
+{
+  "id": "case-chapter-multi-equipment",
+  "description": "章节门控·多设备词：章节 scope 含「变压器和断路器」两个可排除设备，报告设备「电容器」与两者都不相关 → 设备维度排除",
+  "standard": {
+    "standard_id": "STD-GOLDEN-15",
+    "standard_no": "GB 50150-GOLDEN-15",
+    "standard_name": "多设备词章节 golden",
+    "clauses": [
+      { "clause_id": "1.0.1", "chapter_id": "1", "chapter_title": "1 变压器和断路器", "title": "变压器和断路器试验", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [
+      { "chapterId": "1", "title": "变压器和断路器", "scope": "本章适用于变压器和断路器", "scopeSource": "declared", "concepts": [] }
+    ],
+    "clauseOnto": [],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-GOLDEN-15",
+    "subject": { "适用对象": ["电容器"] },
+    "ontologyEntries": [],
+    "itemOnto": [],
+    "test_items": []
+  },
+  "snapshot": {
+    "concepts": [],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": ["1"],
+    "excluded_dimensions": { "1": "equipment" }
+  }
+}

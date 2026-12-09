@@ -1,0 +1,36 @@
+{
+  "id": "case-keyword-only",
+  "description": "纯关键词召回（无概念标引）：条款关键词 ⊆ 检测项名，验证 keyword 路径独立召回",
+  "standard": {
+    "standard_id": "STD-KW-1",
+    "standard_no": "GB-KW-GOLDEN",
+    "standard_name": "关键词召回 golden",
+    "clauses": [
+      { "clause_id": "1.1", "chapter_id": "1", "chapter_title": "1 接地", "title": "接地电阻测试", "is_testable_item": true, "requirement_type": "mandatory", "keywords": ["接地电阻"] },
+      { "clause_id": "1.2", "chapter_id": "1", "chapter_title": "1 接地", "title": "接地导通测试", "is_testable_item": true, "requirement_type": "mandatory", "keywords": ["接地导通"] }
+    ],
+    "chapters": [],
+    "clauseOnto": [],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-KW-1",
+    "subject": {},
+    "ontologyEntries": [],
+    "itemOnto": [],
+    "test_items": [
+      { "item_id": "j1", "name": "接地电阻测试", "test_method": "接地电阻测试仪" },
+      { "item_id": "j2", "name": "接地导通测试", "test_method": "微欧计" },
+      { "item_id": "j3", "name": "绝缘电阻测量", "test_method": "兆欧表" }
+    ]
+  },
+  "snapshot": { "concepts": [], "properties": [] },
+  "expected": {
+    "excluded_chapters": [],
+    "excluded_dimensions": {},
+    "concept_candidates": {},
+    "assumed_matched": ["1.1", "1.2"],
+    "covered_clauses": {},
+    "mappings": { "1.1": "j1", "1.2": "j2" }
+  }
+}

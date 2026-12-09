@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# 同一分支的重复推送取消旧运行（省 runner 时间）
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# 步骤清单不在本文件里 —— 两个 job 各自调用 ./check.sh 的一个 scope，
+# 与本地跑的是同一份脚本（WP-07 · D2）。tests/test-gate.mjs 断言本文件
+# 不得再出现内联门禁命令，否则两份清单又会悄悄分叉。
+jobs:
+  frontend:
+    name: 前端门禁（./check.sh frontend）
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web-ui/pnpm-lock.yaml
+      - name: 安装依赖（WP-2 后前端在 web-ui/）
+        run: pnpm install --frozen-lockfile
+        working-directory: web-ui
+      # ESLint / Prettier / 前端单测 / golden 匹配评测 / strict 召回门禁
+      - name: 跑门禁
+        run: ./check.sh frontend
+
+  rust:
+    name: Rust 门禁（./check.sh rust）
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: stable
+          components: clippy, rustfmt
+      # fmt / clippy(-D warnings) / cargo test 全目标（含 tests/ 集成测试）
+      - name: 跑门禁
+        run: ./check.sh rust
+
+      # D6 覆盖率：只报数、不设阈值（先建立可见性），且失败不阻断主线。
+      - name: 安装覆盖率工具
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-llvm-cov
+      - name: 覆盖率报告（非阻断）
+        run: ./check.sh coverage
+        continue-on-error: true
+
+  # web 端部署镜像：api-server 多阶段构建（rust + node webui + debian slim）。
+  # 非阻断：镜像只在发布前必须绿，日常 push 先建立可见性（与 coverage 同策略）。
+  docker:
+    name: Docker 镜像构建（api-server，非阻断）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 构建镜像
+        run: docker build -f api-server/Dockerfile -t tracelink-api:ci .

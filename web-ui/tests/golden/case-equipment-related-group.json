@@ -1,0 +1,34 @@
+{
+  "id": "case-equipment-related-group",
+  "description": "设备相关组回归：电抗器与变压器同组（isRelatedEquipment 放行），断路器与变压器不同组（设备维度排除）",
+  "standard": {
+    "standard_id": "STD-GOLDEN-2",
+    "standard_no": "GB 50150-GOLDEN-2",
+    "standard_name": "设备相关组 golden",
+    "clauses": [
+      { "clause_id": "1.0.1", "chapter_id": "1", "chapter_title": "1 电抗器", "title": "电抗器试验", "is_testable_item": true, "requirement_type": "mandatory" },
+      { "clause_id": "2.0.1", "chapter_id": "2", "chapter_title": "2 断路器", "title": "断路器试验", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [
+      { "chapterId": "1", "title": "电抗器", "scope": "本章适用于电抗器", "scopeSource": "declared", "concepts": [] },
+      { "chapterId": "2", "title": "断路器", "scope": "本章适用于断路器", "scopeSource": "declared", "concepts": [] }
+    ],
+    "clauseOnto": [],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-GOLDEN-2",
+    "subject": { "适用对象": ["变压器"] },
+    "ontologyEntries": [],
+    "itemOnto": [],
+    "test_items": []
+  },
+  "snapshot": {
+    "concepts": [],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": ["2"],
+    "excluded_dimensions": { "2": "equipment" }
+  }
+}

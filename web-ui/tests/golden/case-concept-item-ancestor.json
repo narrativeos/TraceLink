@@ -1,0 +1,41 @@
+{
+  "id": "case-concept-item-ancestor",
+  "description": "概念中介·祖先单向性：条款标 c-油浸式（子），检测项 i1 标 c-变压器（父，项更宽泛）→ 非候选；i2 标 c-油浸式（相等）→ 候选",
+  "standard": {
+    "standard_id": "STD-GOLDEN-22",
+    "standard_no": "GB 50150-GOLDEN-22",
+    "standard_name": "概念祖先单向性 golden",
+    "clauses": [
+      { "clause_id": "1.0.1", "chapter_id": "1", "chapter_title": "1 变压器", "title": "变压器试验", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [],
+    "clauseOnto": [
+      { "clauseId": "1.0.1", "conceptId": "c-油浸式", "conceptName": "油浸式变压器" }
+    ],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-GOLDEN-22",
+    "subject": {},
+    "ontologyEntries": [],
+    "itemOnto": [
+      { "itemId": "i1", "conceptId": "c-变压器", "conceptName": "变压器" },
+      { "itemId": "i2", "conceptId": "c-油浸式", "conceptName": "油浸式变压器" }
+    ],
+    "test_items": [
+      { "item_id": "i1", "name": "变压器整体试验", "test_method": "—" },
+      { "item_id": "i2", "name": "油浸式变压器试验", "test_method": "—" }
+    ]
+  },
+  "snapshot": {
+    "concepts": [
+      { "id": "c-变压器", "name": "变压器", "parentId": null },
+      { "id": "c-油浸式", "name": "油浸式变压器", "parentId": "c-变压器" }
+    ],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": [],
+    "concept_candidates": { "1.0.1": ["i2"] }
+  }
+}

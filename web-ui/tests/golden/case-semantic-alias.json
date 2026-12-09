@@ -1,0 +1,48 @@
+{
+  "id": "case-semantic-alias",
+  "description": "同义不同名（概念中介召回）：条款与检测项名称不同但共享概念，验证 concept 路径独立召回",
+  "standard": {
+    "standard_id": "STD-SEM-1",
+    "standard_no": "GB-SEM-GOLDEN",
+    "standard_name": "语义别名 golden",
+    "clauses": [
+      { "clause_id": "3.1", "chapter_id": "3", "chapter_title": "3 互感器", "title": "互感器变比测量", "is_testable_item": true, "requirement_type": "mandatory" },
+      { "clause_id": "3.2", "chapter_id": "3", "chapter_title": "3 互感器", "title": "互感器极性检查", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [],
+    "clauseOnto": [
+      { "clauseId": "3.1", "conceptId": "c-变比", "conceptName": "变比" },
+      { "clauseId": "3.2", "conceptId": "c-极性", "conceptName": "极性" }
+    ],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-SEM-1",
+    "subject": {},
+    "ontologyEntries": [],
+    "itemOnto": [
+      { "itemId": "s1", "conceptId": "c-变比", "conceptName": "变比" },
+      { "itemId": "s2", "conceptId": "c-极性", "conceptName": "极性" }
+    ],
+    "test_items": [
+      { "item_id": "s1", "name": "电压比测试", "test_method": "变比电桥" },
+      { "item_id": "s2", "name": "极性组别检查", "test_method": "直流法" },
+      { "item_id": "s3", "name": "直流电阻测试", "test_method": "直流电桥" }
+    ]
+  },
+  "snapshot": {
+    "concepts": [
+      { "id": "c-变比", "name": "变比", "parentId": null },
+      { "id": "c-极性", "name": "极性", "parentId": null }
+    ],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": [],
+    "excluded_dimensions": {},
+    "concept_candidates": { "3.1": ["s1"], "3.2": ["s2"] },
+    "assumed_matched": ["3.1", "3.2"],
+    "covered_clauses": {},
+    "mappings": { "3.1": "s1", "3.2": "s2" }
+  }
+}

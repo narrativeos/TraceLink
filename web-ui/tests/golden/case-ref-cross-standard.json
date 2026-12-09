@@ -1,0 +1,34 @@
+{
+  "id": "case-ref-cross-standard",
+  "description": "引用链·跨标准引用不覆盖：1.0.1 引用 9.9.9（不在本标准条款集）→ 跨标准引用不覆盖（防误覆盖他标准条款）",
+  "standard": {
+    "standard_id": "STD-GOLDEN-30",
+    "standard_no": "GB 50150-GOLDEN-30",
+    "standard_name": "跨标准引用 golden",
+    "clauses": [
+      { "clause_id": "1.0.1", "chapter_id": "1", "chapter_title": "1 总则", "title": "总则", "is_testable_item": true, "requirement_type": "mandatory" },
+      { "clause_id": "1.0.2", "chapter_id": "1", "chapter_title": "1 总则", "title": "试验要求", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [],
+    "clauseOnto": [],
+    "clauseRefs": [
+      { "fromClauseId": "1.0.1", "toClauseId": "9.9.9", "relation": "references" }
+    ]
+  },
+  "report": {
+    "report_id": "R-GOLDEN-30",
+    "subject": {},
+    "ontologyEntries": [],
+    "itemOnto": [],
+    "test_items": []
+  },
+  "snapshot": {
+    "concepts": [],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": [],
+    "assumed_matched": ["1.0.1"],
+    "covered_clauses": {}
+  }
+}

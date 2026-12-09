@@ -1,0 +1,31 @@
+{
+  "id": "case-version-voltage",
+  "description": "版本门控·电压超范围：标准 voltage_class=10kV及以下，报告 110kV（明确超范围）→ not_applicable（dimension=voltage）",
+  "standard": {
+    "standard_id": "STD-GOLDEN-42",
+    "standard_no": "GB 50150-GOLDEN-42",
+    "standard_name": "电压超范围 golden",
+    "version_status": "现行",
+    "scope_metadata": { "covers": ["变压器"], "voltage_class": "10kV及以下" },
+    "clauses": [],
+    "chapters": [],
+    "clauseOnto": [],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-GOLDEN-42",
+    "subject": { "适用对象": ["变压器"] },
+    "voltage_class": "110kV",
+    "ontologyEntries": [],
+    "itemOnto": [],
+    "test_items": []
+  },
+  "snapshot": {
+    "concepts": [],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": [],
+    "standard_applicability": { "verdict": "not_applicable", "dimension": "voltage" }
+  }
+}

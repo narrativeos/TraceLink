@@ -1,0 +1,30 @@
+{
+  "id": "case-version-applies",
+  "description": "版本门控·正常放行：标准现行 + covers=[变压器] 覆盖报告设备 + 无电压限制 → applies（dimension=null）",
+  "standard": {
+    "standard_id": "STD-GOLDEN-43",
+    "standard_no": "GB 50150-GOLDEN-43",
+    "standard_name": "标准适用 golden",
+    "version_status": "现行",
+    "scope_metadata": { "covers": ["变压器"], "voltage_class": null },
+    "clauses": [],
+    "chapters": [],
+    "clauseOnto": [],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-GOLDEN-43",
+    "subject": { "适用对象": ["变压器"] },
+    "ontologyEntries": [],
+    "itemOnto": [],
+    "test_items": []
+  },
+  "snapshot": {
+    "concepts": [],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": [],
+    "standard_applicability": { "verdict": "applies", "dimension": null }
+  }
+}

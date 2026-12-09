@@ -1,0 +1,34 @@
+{
+  "id": "case-chapter-concept-match",
+  "description": "章节门控·概念维度放行：章节概念 c-变压器 是报告概念 c-油浸式 的祖先（std_ancestor）→ 概念维度匹配放行，不排除",
+  "standard": {
+    "standard_id": "STD-GOLDEN-11",
+    "standard_no": "GB 50150-GOLDEN-11",
+    "standard_name": "章节概念维度放行 golden",
+    "clauses": [
+      { "clause_id": "1.0.1", "chapter_id": "1", "chapter_title": "1 变压器", "title": "变压器试验", "is_testable_item": true, "requirement_type": "mandatory" }
+    ],
+    "chapters": [
+      { "chapterId": "1", "title": "变压器", "scope": "本章适用于变压器", "scopeSource": "declared", "concepts": [{ "conceptId": "c-变压器" }] }
+    ],
+    "clauseOnto": [],
+    "clauseRefs": []
+  },
+  "report": {
+    "report_id": "R-GOLDEN-11",
+    "subject": { "适用对象": ["变压器"] },
+    "ontologyEntries": [{ "conceptId": "c-油浸式", "propertyId": null }],
+    "itemOnto": [],
+    "test_items": []
+  },
+  "snapshot": {
+    "concepts": [
+      { "id": "c-变压器", "name": "变压器", "parentId": null },
+      { "id": "c-油浸式", "name": "油浸式变压器", "parentId": "c-变压器" }
+    ],
+    "properties": []
+  },
+  "expected": {
+    "excluded_chapters": []
+  }
+}

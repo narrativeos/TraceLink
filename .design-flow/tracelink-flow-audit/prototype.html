@@ -1,0 +1,652 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; font: 13px/1.5 system-ui, "PingFang SC", sans-serif; color: #1c1e21; background: #f6f7f8; }
+  section { height: 100vh; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .win { display: flex; flex-direction: column; height: 100vh; }
+  header.bar { display: flex; align-items: center; gap: 10px; padding: 0 16px; height: 46px; background: #fff; border-bottom: 1px solid #e4e6e9; flex: none; }
+  .logo { font-weight: 700; color: #2563eb; }
+  .seg { display: flex; border: 1px solid #d7dade; border-radius: 7px; overflow: hidden; }
+  .seg b, .seg span { padding: 4px 12px; font-size: 12px; }
+  .seg b { background: #eef2ff; } .seg span { background: #fff; color: #6b7280; }
+  .btn { display: inline-block; padding: 6px 14px; border-radius: 7px; border: 1px solid #d7dade; background: #fff; font-size: 12.5px; color: #1c1e21; cursor: pointer; }
+  .btn.pri { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .btn.dan { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .btn.gho { border-color: transparent; color: #2563eb; background: transparent; }
+  main.area { flex: 1; overflow: hidden; padding: 18px 22px; }
+  footer.bar { display: flex; gap: 16px; align-items: center; height: 26px; padding: 0 14px; background: #fbfbfc; border-top: 1px solid #e4e6e9; font-size: 11.5px; color: #6b7280; flex: none; }
+  .card { background: #fff; border: 1px solid #e4e6e9; border-radius: 10px; padding: 16px; }
+  h1 { font-size: 17px; margin: 0 0 10px; } h2 { font-size: 13.5px; margin: 14px 0 6px; }
+  .mut { color: #6b7280; } .sm { font-size: 11.5px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; margin-right: 4px; }
+  .p-g { background: #dcfce7; color: #15803d; } .p-y { background: #fef9c3; color: #a16207; } .p-r { background: #fee2e2; color: #b91c1c; } .p-b { background: #dbeafe; color: #1d4ed8; } .p-n { background: #eef0f2; color: #555; }
+  table.grid { border-collapse: collapse; width: 100%; background: #fff; }
+  table.grid th, table.grid td { border: 1px solid #e4e6e9; padding: 5px 9px; font-size: 12px; text-align: left; }
+  table.grid th { background: #fafbfc; font-weight: 600; }
+  .dots td i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+  .dotg { background: #22c55e; } .doty { background: #eab308; } .dotr { background: #ef4444; }
+  ul.pl { margin: 6px 0; padding-left: 18px; } ul.pl li { margin: 3px 0; }
+  .field { display: block; width: 100%; box-sizing: border-box; padding: 6px 9px; border: 1px solid #d7dade; border-radius: 7px; background: #fff; font-size: 12.5px; margin: 3px 0 9px; }
+  .scrim { display: flex; height: 100vh; background: rgba(20,24,32,.38); }
+  .scrim .modal, .modal { width: 78%; max-width: 980px; margin: auto; background: #fff; border: 1px solid #e4e6e9; border-radius: 12px; box-shadow: 0 18px 48px rgba(15,20,30,.22); overflow: hidden; }
+  section > .modal { margin: 42px auto 0; }
+  .modal .mh { border-bottom: 1px solid #e4e6e9; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+  .modal .mb { padding: 16px 18px; } .modal .mf { border-top: 1px solid #e4e6e9; padding: 12px 18px; display: flex; gap: 10px; justify-content: flex-end; align-items: center; }
+  .tabbar { display: flex; gap: 14px; border-bottom: 1px solid #e4e6e9; margin-bottom: 12px; font-size: 12.5px; }
+  .tabbar b { border-bottom: 2px solid #2563eb; padding-bottom: 6px; } .tabbar span { color: #6b7280; }
+  .toast { position: absolute; top: 56px; right: 16px; background: #111827; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; z-index: 9; }
+  .back { color: #2563eb; font-size: 12.5px; cursor: pointer; }
+  .stagebar { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .stagebar i { font-style: normal; font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #eef0f2; color: #555; }
+  .stagebar i.on { background: #dbeafe; color: #1d4ed8; } .stagebar i.done { background: #dcfce7; color: #15803d; }
+  .warnbox { border: 1px solid #fca5a5; background: #fef2f2; border-radius: 8px; padding: 10px 12px; color: #991b1b; font-size: 12.5px; }
+  .okbox { border: 1px solid #86efac; background: #f0fdf4; border-radius: 8px; padding: 10px 12px; color: #166534; font-size: 12.5px; }
+  .audit { border-left: 3px solid #f59e0b; background: #fffbeb; padding: 8px 11px; border-radius: 6px; font-size: 12px; color: #92400e; margin-top: 12px; }
+  .kbd { border: 1px solid #d7dade; border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; background: #fff; font-size: 11px; }
+  .prog { height: 8px; border-radius: 999px; background: #e5e7eb; overflow: hidden; } .prog i { display: block; height: 100%; background: #2563eb; }
+  .cols5 { display: grid; grid-template-columns: 1.15fr .9fr .9fr .9fr 1.15fr; gap: 10px; }
+  .colcard { background: #fff; border: 1px solid #e4e6e9; border-radius: 10px; padding: 10px; overflow: hidden; }
+  .colcard h3 { margin: 0 0 8px; font-size: 12px; color: #6b7280; }
+  .ln { height: 9px; border-radius: 4px; background: #edeff1; margin: 7px 0; } .ln.sel { outline: 2px solid #2563eb; }
+  .drawer { border-top: 1px solid #e4e6e9; background: #fff; padding: 10px 16px; flex: none; }
+</style>
+<script> window.app = { session: "S-2026-011" }; </script>
+</head>
+<body>
+
+<!-- H00 报告库（无会话首页） -->
+<section data-screen="H00">
+  <div class="win">
+    <header class="bar">
+      <span class="logo">TL</span><b>TraceLink</b>
+      <span class="seg"><b>报告工作台</b><span>标准管理区</span></span>
+      <button class="btn" data-to="I01" data-id="import-rpt">导入报告</button>
+      <button class="btn" data-to="I01">导入标准</button>
+      <button class="btn gho" data-to="L01">数据资料库</button>
+      <span class="mut sm">对齐会话 ▾</span>
+      <span style="flex:1"></span>
+      <button class="btn" disabled>导出 PDF</button>
+      <button class="btn gho" data-to="L04" data-id="settings">设置 ⌘,</button>
+    </header>
+    <main class="area">
+      <h1>报告库</h1>
+      <input class="field" style="max-width:360px" placeholder="搜索报告编号 / 产品名称…" data-id="search">
+      <div class="sm mut" style="margin:-4px 0 8px">每行右侧新增「<button class="btn" style="padding:2px 10px" data-to="A01" data-id="align-row">发起对齐</button>」直达（发现 2 已修复）</div>
+      <table class="grid" data-id="report-table">
+        <tr><th>报告编号</th><th>产品名称</th><th>报告日期</th><th>状态</th><th>关联会话</th></tr>
+        <tr><td data-to="L13" data-id="row-1" style="cursor:pointer">TR-2026-0113</td><td>油浸式电力变压器</td><td>2026-08-14</td><td><span class="pill p-g">已导入</span></td><td><span class="pill p-n">未对齐</span></td></tr>
+        <tr><td data-to="L13" style="cursor:pointer">TR-2026-0098</td><td>低压成套开关设备</td><td>2026-07-02</td><td><span class="pill p-g">已导入</span></td><td><span class="pill p-b">已对齐</span></td></tr>
+      </table>
+      <div class="audit">⚠ 审计：空态行「导入检测报告开始对齐」把「导入报告」设为唯一起点；对齐的完整前提（还需标准库有标准）此时不可见，失败会推迟到发起对齐时。</div>
+    </main>
+    <footer class="bar"><span class="pill p-g">本机（未出境）</span><span>已恢复 0 个历史会话</span><button class="btn gho" style="padding:1px 8px">日志 关</button></footer>
+  </div>
+</section>
+
+<!-- S00 启动自动恢复 -->
+<section data-screen="S00">
+  <div class="win">
+    <header class="bar"><span class="logo">TL</span><b>TraceLink</b><span class="mut sm">启动序：initSettings → 出境补提示 → loadPersistedLibraries → loadPersistedSessions</span></header>
+    <main class="area">
+      <h1>启动：恢复 3 个历史会话</h1>
+      <div class="card" style="max-width:640px">
+        <ul class="pl">
+          <li>SESSION_LIST 按创建时间正序，<b>自动 activateSession(最新)</b> —— 无任何 toast / 提示</li>
+          <li>手动切换会话才有 toast「已切换对齐会话：X」</li>
+          <li>待处理领域建议非空 → 弹 S02；已配远端接口 → 弹出境确认 L05</li>
+        </ul>
+      </div>
+      <div class="row" style="margin-top:14px; gap:10px">
+        <button class="btn pri" data-to="R01" data-id="auto-open">进入最新会话（当前行为）</button>
+        <button class="btn" data-to="H00" data-id="first-run">首次运行 · 无历史会话</button>
+        <button class="btn" data-to="S02">有待处理领域建议</button>
+        <button class="btn" data-to="L05">已配远端接口</button>
+      </div>
+      <div class="audit">✅ 发现 1 已修复：自动恢复补 toast「已恢复最近会话：X」，与手动切换对称。</div>
+    </main>
+    <footer class="bar"><span class="pill p-r">远端 api.llm.example.com</span><span>状态栏常驻远端主机（若已配）</span></footer>
+  </div>
+</section>
+
+<!-- S02 领域建议待处理弹窗 -->
+<section data-screen="S02">
+  <div class="scrim">
+    <div class="modal">
+      <div class="mh"><b>领域建议待处理</b><span class="mut">×</span></div>
+      <div class="mb">
+        <p class="mut sm">启动时 db.listPendingSuggestions() 非空即弹出，先于用户任何操作。</p>
+        <table class="grid">
+          <tr><th>来源</th><th>建议领域</th><th>操作</th></tr>
+          <tr><td>GB/T 1094.1-2013</td><td>电力变压器</td><td><button class="btn" style="padding:2px 10px">采纳</button> <button class="btn" style="padding:2px 10px">忽略</button></td></tr>
+        </table>
+      </div>
+      <div class="mf"><span class="mut sm">逐条 onResolved；队列空时若有关联匹配确认→补弹</span><button class="btn pri" data-to="R01" data-id="resolve-close">处理完毕</button><button class="btn" data-to="A02" data-id="flush-match">处理完 · 补弹匹配确认</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- I01 导入弹窗 · 预检清单 -->
+<section data-screen="I01">
+  <div class="scrim">
+    <div class="modal">
+      <div class="mh"><b>导入标准</b><span class="mut sm">拖入即预检 · 路径一次性消费（防陈旧重跑）</span></div>
+      <div class="mb">
+        <input class="field" placeholder="/Users/…/检测报告项目.traceview（或拖拽到窗口任意处）" data-id="paths">
+        <h2>预检清单（8 规则）</h2>
+        <table class="grid">
+          <tr><th>路径</th><th>completeness</th><th>format</th><th>timeliness</th><th>consistency</th><th>rounding</th><th>timelogic</th><th>delta</th><th>cross</th><th>判定</th></tr>
+          <tr><td>GB_T_1094.traceview</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td><span class="pill p-g">通过</span></td></tr>
+          <tr><td>DL_T_573.traceview</td><td>✓</td><td>✓</td><td class="dotr">✗ 超期</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="pill p-r">拦截</span></td></tr>
+        </table>
+        <p class="sm mut">缺 LLM 配置时 onNeedSettings → 关本弹窗、开设置。</p>
+      </div>
+      <div class="mf">
+        <button class="btn" data-to="I03" data-id="all-fail">整批不通过…</button>
+        <button class="btn pri" data-to="I02" data-id="start-import">开始导入</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- I02 导入任务进行中 -->
+<section data-screen="I02">
+  <div class="win">
+    <header class="bar"><span class="logo">TL</span><b>TraceLink</b><span class="mut sm">导入走后台任务队列，可并发多个</span></header>
+    <main class="area">
+      <h1>导入任务</h1>
+      <div class="card" style="max-width:760px" data-id="job-card">
+        <div class="row"><b>GB_T_1094.traceview</b><span class="pill p-b">执行中…</span></div>
+        <div class="prog" style="max-width:520px; margin:8px 0"><i style="width:62%"></i></div>
+        <div class="stagebar">
+          <i class="done">报告元数据已抽取</i><i class="done">条款匹配完成</i><i class="on">检测项抽取完成</i><i>检验方案设计完成</i><i>标引校验通过</i><i>内部逻辑一致性检查完成</i><i>收尾完成</i>
+        </div>
+        <p class="sm mut">中断态：「任务已取消，可从断点续跑」；完成回调 bumpLibrary 自动刷新库。</p>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn pri" data-to="L01" data-id="open-lib">完成后查看资料库</button></div>
+      <div class="audit">⚠ 审计：任务卡失败态与「重试」入口未在此屏呈现，失败出路需与 X01 对账。</div>
+    </main>
+    <footer class="bar"><span class="pill p-g">本机（未出境）</span></footer>
+  </div>
+</section>
+
+<!-- I03 预检失败 · 换类出路 -->
+<section data-screen="I03">
+  <div class="scrim">
+    <div class="modal" style="max-width:720px">
+      <div class="mh"><b>预检未通过 · 这批文件不是「标准」</b><span class="mut">×</span></div>
+      <div class="mb">
+        <div class="warnbox">整批预检失败：未检出标准条款结构，更像检测报告。</div>
+        <p class="sm mut">HIG「出错要给出路」：换一类导入，路径原样带过去并切换区域（importStdAsRpt / importRptAsStd）。</p>
+      </div>
+      <div class="mf">
+        <button class="btn" data-to="I01" data-id="fix-and-recheck">修正来源后重新预检</button>
+        <button class="btn pri" data-to="I01" data-id="import-as-other">按「报告」导入这批文件（切到报告区）</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- I04 导入完成 · 溯源面板 -->
+<section data-screen="I04">
+  <div class="scrim">
+    <div class="modal">
+      <div class="mh"><b>导入溯源 · ImportProvenancePanel</b><span class="mut">×</span></div>
+      <div class="mb">
+        <table class="grid">
+          <tr><th>产物标识</th><th>endpoint_class</th><th>引擎</th><th>产物 sha256</th></tr>
+          <tr><td>parse-artifact-8841</td><td><span class="pill p-g">本机</span></td><td>MinerU 0.9</td><td class="mut sm">a3f9…71c2</td></tr>
+          <tr><td>parse-artifact-8842</td><td><span class="pill p-r">远端</span></td><td>Popo 1.2</td><td class="mut sm">5d08…b4ae</td></tr>
+        </table>
+        <p class="sm mut">每条产物随溯源写入 parse_artifacts 表 —— 事后可查「这份结果当时有没有把 PDF 送出去」。</p>
+      </div>
+      <div class="mf"><button class="btn pri" data-to="L01">知道了 · 回资料库</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- A01 发起对齐 -->
+<section data-screen="A01">
+  <div class="scrim">
+    <div class="modal">
+      <div class="mh"><b>发起对齐：报告 × 标准</b><span class="mut">×</span></div>
+      <div class="mb">
+        <h2>选择报告</h2>
+        <select class="field" data-id="pick-report"><option>TR-2026-0113 · 油浸式电力变压器</option></select>
+        <h2>勾选标准（N 份）</h2>
+        <table class="grid">
+          <tr><th></th><th>标准编号</th><th>名称</th><th>时效性</th></tr>
+          <tr><td>☑</td><td>GB/T 1094.1-2013</td><td>电力变压器 第1部分</td><td><span class="pill p-g">现行</span></td></tr>
+          <tr><td>☑</td><td>GB 1094.3-2017</td><td>绝缘水平…</td><td><span class="pill p-g">现行</span></td></tr>
+          <tr><td>☐</td><td>DL/T 573-2021</td><td>检修导则</td><td><span class="pill p-y">替代标准</span></td></tr>
+        </table>
+        <div class="audit">✅ 发现 2 已修复：报告库行内直达「发起对齐」；App 层挂 AlignDialog 实例，回调链与浮层一致。</div>
+      </div>
+      <div class="mf"><button class="btn pri" data-to="A02" data-id="start-align">开始匹配</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- A02 匹配结果确认 -->
+<section data-screen="A02">
+  <div class="scrim">
+    <div class="modal">
+      <div class="mh"><b>确认匹配结果</b><span class="pill p-b">匹配完成后自动弹出</span></div>
+      <div class="mb row" style="gap:18px; align-items:flex-start">
+        <div style="flex:1.2">
+          <h2>映射结果（18 条）</h2>
+          <table class="grid">
+            <tr><th>第 5.4 条 温升试验</th><td><span class="pill p-g">已映射</span> 实测·温升</td></tr>
+            <tr><th>第 7.2 条 雷电冲击</th><td><span class="pill p-y">条件待确认</span></td></tr>
+            <tr><th>第 10.1 条 油样分析</th><td><span class="pill p-r">未匹配项</span></td></tr>
+          </table>
+          <div class="row" style="margin-top:10px; gap:8px">
+            <button class="btn" style="padding:3px 10px">补充映射</button>
+            <button class="btn" style="padding:3px 10px">拆分</button>
+            <button class="btn" style="padding:3px 10px">改配对</button>
+            <span class="sm mut">操作即时留痕（已补充映射 / 已拆分 / 已改配对，各带撤销）</span>
+          </div>
+        </div>
+        <div style="flex:1" class="card">
+          <h2>标准侧预览</h2><div class="ln"></div><div class="ln"></div><div class="ln sel"></div><div class="ln"></div>
+          <h2>报告侧预览</h2><div class="ln"></div><div class="ln sel"></div><div class="ln"></div>
+        </div>
+      </div>
+      <div class="mf">
+        <button class="btn" data-id="later">稍后再说</button>
+        <button class="btn pri" data-to="A03" data-id="confirm-verify">确认匹配，开始检验</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A03 检验流水线运行 -->
+<section data-screen="A03">
+  <div class="win">
+    <header class="bar"><span class="logo">TL</span><b>TraceLink</b><span class="pill p-b">对齐流水线运行中</span></header>
+    <main class="area">
+      <h1>检验执行中…</h1>
+      <div class="card" style="max-width:820px">
+        <div class="prog"><i style="width:45%"></i></div>
+        <div class="stagebar">
+          <i class="done">条款匹配完成</i><i class="done">检验方案设计完成</i><i class="done">标引批次完成</i><i class="on">对齐执行中…</i><i>无待复核项，跳过复核</i><i>总结生成完成</i>
+        </div>
+        <p class="sm mut">阶段异常示例：「无可检映射，跳过检验」「无待复核项，跳过复核」。进度在矩阵底部；离开该会话页时改为右下角卡。</p>
+      </div>
+      <div class="row" style="margin-top:12px; gap:10px">
+        <button class="btn pri" data-to="R01" data-id="done">检验完成：对齐会话已生成</button>
+        <button class="btn" data-to="L04" data-id="resume-needset">续跑时缺模型设置 → 打开设置</button>
+      </div>
+    </main>
+    <footer class="bar"><span class="mut sm">取消会进入「对齐已取消」态，可断点续跑（见 X03）</span></footer>
+  </div>
+</section>
+
+<!-- R01 复核工作台 -->
+<section data-screen="R01">
+  <div class="win">
+    <header class="bar">
+      <span class="logo">TL</span><b>TraceLink</b>
+      <span class="seg"><b>报告工作台</b><span data-to="L02">标准管理区</span></span>
+      <span class="mut sm">对齐会话：TR-2026-0113 × 2 标准 ▾（⌘1–9）</span>
+      <button class="btn gho" data-to="L01">数据资料库</button>
+      <button class="btn gho" data-to="S01">会话历史 ⌘⇧H</button>
+      <span style="flex:1"></span>
+      <button class="btn" data-to="V03" data-id="signoff">送签</button>
+      <button class="btn pri" data-to="V01" data-id="export">导出 PDF ⌘E</button>
+      <button class="btn gho" data-to="L04">设置</button>
+    </header>
+    <div style="padding:8px 22px 0"><span class="pill p-n">能力档位：草稿（未批准）——须授权人员复核后方可使用</span>
+      <span class="sm mut">摘要带：绿 12 · <span class="pill p-y">黄 3</span> · <span class="pill p-r">红 1</span></span>
+      <span class="sm mut">筛选：全部 | 已声明 | 推荐 | 已选 | 仅问题</span></div>
+    <main class="area" style="display:flex; flex-direction:column; gap:10px">
+      <div class="cols5">
+        <div class="colcard"><h3>标准条款</h3><div class="ln"></div><div class="ln sel" data-to="R02" data-id="row-clause"></div><div class="ln"></div></div>
+        <div class="colcard"><h3>必检项</h3><div class="ln"></div><div class="ln"></div></div>
+        <div class="colcard"><h3>检测项</h3><div class="ln"></div><div class="ln"></div></div>
+        <div class="colcard"><h3>实测值</h3><div class="ln"></div><div class="ln"></div></div>
+        <div class="colcard"><h3>结论</h3><div class="ln" data-to="R02"></div><div class="ln"></div><div class="ln"></div></div>
+      </div>
+      <table class="grid dots" style="max-height:170px">
+        <tr><th>条款</th><th>检测项</th><th>限值</th><th>实测</th><th>判定</th><th>操作</th></tr>
+        <tr><td>5.4 温升</td><td>绕组温升</td><td>≤65K</td><td>58.2K</td><td><i class="dotg"></i></td><td><button class="btn" style="padding:2px 10px" data-to="R02" data-id="review-btn">审查</button></td></tr>
+        <tr><td>7.2 雷电冲击</td><td>—</td><td>必检</td><td>—</td><td><i class="dotr"></i></td><td><button class="btn" style="padding:2px 10px" data-to="R02">审查</button></td></tr>
+        <tr><td>10.1 油样</td><td>含气量</td><td>临界</td><td>边界值</td><td><i class="doty"></i></td><td><button class="btn" style="padding:2px 10px" data-to="R03">溯源</button></td></tr>
+      </table>
+    </main>
+    <footer class="bar"><span class="pill p-r">远端 api.llm.example.com</span><span>成本 0.42 元 · 引擎 align-v3</span><button class="btn gho" style="padding:1px 8px">日志 开</button><span class="sm mut" data-to="H00">关闭当前会话 → 报告库</span></footer>
+  </div>
+</section>
+
+<!-- R02 复核面板 -->
+<section data-screen="R02">
+  <div class="win">
+    <header class="bar"><span class="back" data-back>‹ 返回工作台</span><b>复核 · 第 5.4 条 温升试验</b><span class="mut sm">单项结论 / 总体结论</span></header>
+    <main class="area row" style="gap:18px; align-items:flex-start">
+      <div class="card" style="flex:1.3">
+        <h2>证据对照</h2>
+        <table class="grid">
+          <tr><th>标准原文</th><td>绕组温升不超过 65K（K 级绝缘）</td></tr>
+          <tr><th>报告原文</th><td>温升试验 58.2K（GB/T 1094.3）</td></tr>
+          <tr><th>判定</th><td><span class="pill p-g">满足</span> <span class="mut sm">机器判定 · 置信 0.94</span></td></tr>
+        </table>
+        <div class="row" style="margin-top:12px; gap:8px">
+          <button class="btn pri" data-back data-id="approve">批准</button>
+          <button class="btn dan" data-back data-id="reject">驳回</button>
+          <button class="btn" data-id="manual">人工改判</button>
+          <button class="btn gho" data-to="R03" data-id="trace">溯源原文 ›</button>
+          <button class="btn" data-to="V03" data-id="review-signoff">复核完成 · 送签</button>
+        </div>
+        <div class="audit">发现 4 已定（产品决策 2026-11-21）：单人操作，送签为标准环节，可本人自签，留痕即达标。复核完成的下一步 = 送签（V03），写 audit_log session_signed 事件；后续可接批签中心 API。</div>
+      </div>
+      <div class="card" style="flex:1"><h2>会话侧栏</h2><div class="ln"></div><div class="ln sel"></div><div class="ln"></div><p class="sm mut">每次改判 → audit_log 追加一条，逐行哈希串链。</p></div>
+    </main>
+    <footer class="bar"><span class="mut sm">复核完成（ReviewControls）</span></footer>
+  </div>
+</section>
+
+<!-- R03 溯源 -->
+<section data-screen="R03">
+  <div class="win">
+    <header class="bar"><span class="back" data-back>‹ 关闭（＝取消选中）</span><b>溯源 · 第 7.2 条 雷电冲击</b><span class="mut sm">TraceOverlay 只画选中项连线</span></header>
+    <main class="area">
+      <div class="cols5" style="height:52%">
+        <div class="colcard"><h3>标准条款（自动滚入）</h3><div class="ln sel"></div><div class="ln"></div></div>
+        <div class="colcard"><h3>必检项</h3><div class="ln"></div></div>
+        <div class="colcard"><h3>检测项</h3><div class="ln"></div></div>
+        <div class="colcard"><h3>实测值</h3><div class="ln"></div></div>
+        <div class="colcard"><h3>结论</h3><div class="ln sel"></div></div>
+      </div>
+      <div class="audit">⚠ 审计：双向回溯依赖 TraceView 版面坐标；坐标缺失/低置信时的降级展示未见专门状态，建议补「定位不确定」提示态。</div>
+    </main>
+    <div class="drawer">
+      <b class="sm">证据链抽屉</b>
+      <span class="sm mut">标准原文 PDF p.14 §7.2（版面框） ｜ 报告原文 PDF p.6 表3（版面框） ｜ 判定参数 temp=0 · 模型 … ｜ 点击任一侧回跳定位</span>
+    </div>
+    <footer class="bar"><span class="mut sm">selectClause → scrollIntoView(block:nearest, smooth)；折叠分组不影响开合状态</span></footer>
+  </div>
+</section>
+
+<!-- V01 导出 PDF 预览 -->
+<section data-screen="V01">
+  <div class="scrim">
+    <div class="modal">
+      <div class="mh"><b>PDF 预览</b><span class="mut">×</span></div>
+      <div class="mb row" style="gap:16px; align-items:flex-start">
+        <div style="flex:1; border:1px solid #d7dade; border-radius:8px; background:#fff; height:380px; overflow:hidden">
+          <div style="border-bottom:1px solid #e4e6e9; padding:8px; font-size:11px" class="mut">页面 1/6 · #view=FitH</div>
+          <div class="sm" style="padding:14px">总体结论 · 红绿灯矩阵摘要 · 能力档位句（首页首行）<div class="row" style="margin-top:10px"><span class="pill p-g">绿 12</span><span class="pill p-y">黄 3</span><span class="pill p-r">红 1</span></div></div>
+        </div>
+        <div style="flex:.7">
+          <div class="okbox">完整性：已锚定（TSA）／未锚定 —— 如实显示</div>
+          <div class="warnbox" data-id="unsigned-warn">⚠ 本会话尚未送签 —— 导出可继续，建议在签署栏留痕。<button class="btn" style="padding:2px 10px; margin-left:6px" data-to="V03" data-id="go-signoff">去送签</button></div>
+          <div class="okbox">发现 5 已修复：失败归因（磁盘/权限）+ 重试按钮。</div>
+        </div>
+      </div>
+      <div class="mf"><button class="btn" data-back>关闭</button><button class="btn pri" data-to="V02" data-id="save-pdf">保存 PDF</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- V02 打印版式 -->
+<section data-screen="V02">
+  <div class="win">
+    <header class="bar"><span class="mut sm">屏幕外渲染 print-root（794px = A4@96dpi），逐页截图成 PDF</span></header>
+    <main class="area" style="background:#e9eaee; display:flex; justify-content:center">
+      <div class="sheet" style="width:560px; height:90%; border:1px solid #ccc">
+        <h1 style="font-size:15px">检测报告合规性纸面审查报告</h1>
+        <p class="sm mut">能力档位：<b>草稿（未批准）</b>。本工具产出的结论尚不具备记录控制要求…不得直接进入实验室质量管理体系，须由授权人员复核后方可使用。</p>
+        <table class="grid" style="font-size:11px">
+          <tr><th>条款</th><th>结论</th><th>溯源</th></tr>
+          <tr><td>5.4 温升</td><td>符合</td><td>p.6 表3</td></tr>
+          <tr><td>7.2 雷电冲击</td><td>必检缺失</td><td>—</td></tr>
+        </table>
+        <div class="row" style="margin-top:20px; gap:30px"><span class="stamp">签字：本人自签 · 2026-11-21 10:42</span><span class="stamp">留痕：audit_log #1284（哈希链）</span></div>
+        <p class="sm mut">发现 4 已定：签字栏按送签留痕如实填充（自签人 + 时间 + 审计行）；未送签 = 空白栏 + 警示，不再虚构手签占位。后续接批签中心 API 时此处改填批签结果。</p>
+      </div>
+    </main>
+    <div class="toast" data-to="R01" data-id="saved" style="cursor:pointer">PDF 已保存：~/…/TR-2026-0113-审查报告.pdf（点击回工作台）</div>
+  </div>
+</section>
+
+<!-- V03 送签 · 自签留痕 -->
+<section data-screen="V03">
+  <div class="scrim">
+    <div class="modal">
+      <div class="mh"><b>送签 · 本人自签</b><span class="mut">×</span></div>
+      <div class="mb">
+        <table class="grid">
+          <tr><th>会话</th><td>TR-2026-0113 × 2 标准 · 绿 12 / 黄 3 / 红 1</td></tr>
+          <tr><th>签署方式</th><td>本人自签（单人操作 · 标准环节）<span class="mut sm">　后续可切换：批签中心 API</span></td></tr>
+          <tr><th>留痕</th><td>向 audit_log 追加 session_signed 事件（v51 哈希链，改动可检出）</td></tr>
+        </table>
+        <p class="sm mut">确认即签字：记录签署人（当前操作人）、时间与结论摘要哈希；不可撤回，可再签（追加）。</p>
+      </div>
+      <div class="mf"><button class="btn" data-back>取消</button><button class="btn pri" data-to="R01" data-id="sign-confirm">确认签字 · 留痕</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- L01 数据资料库浮层 -->
+<section data-screen="L01">
+  <div class="scrim">
+    <div class="modal">
+      <div class="mh"><b>标准库 / 报告库 / 对齐会话</b><span class="mut">×</span></div>
+      <div class="mb">
+        <div class="tabbar"><b>报告库</b><span>标准库</span><span>对齐会话</span></div>
+        <h2>导入任务</h2>
+        <table class="grid">
+          <tr><th>任务</th><th>状态</th><th>操作</th></tr>
+          <tr><td>GB_T_1094.traceview</td><td><span class="pill p-b">执行中… 62%</span></td><td><button class="btn" style="padding:2px 10px">详情</button> <button class="btn" style="padding:2px 10px">取消</button></td></tr>
+          <tr><td>TR-2026-0113</td><td><span class="pill p-g">已完成</span></td><td><button class="btn" style="padding:2px 10px">产物</button></td></tr>
+        </table>
+        <h2>报告行 → 发起对齐</h2>
+        <div class="row"><button class="btn pri" data-to="A01" data-id="align-btn">发起对齐：TR-2026-0113…</button><button class="btn" data-to="I04">查看导入溯源</button></div>
+      </div>
+      <div class="mf"><span class="mut sm">缺设置 → onNeedSettings 打开设置</span><button class="btn" data-back>关闭</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- L02 标准区列表 -->
+<section data-screen="L02">
+  <div class="win">
+    <header class="bar"><span class="logo">TL</span><b>TraceLink</b><span class="seg"><span data-to="H00">报告工作台</span><b>标准管理区</b></span><button class="btn" data-to="I01" data-id="import-std">导入标准 ⌘⇧S</button><span class="mut sm">⌘1–9 切会话照常可用</span></header>
+    <main class="area">
+      <h1>标准库</h1>
+      <input class="field" style="max-width:360px" placeholder="搜索标准号 / 名称…" data-id="std-search">
+      <table class="grid">
+        <tr><th>标准编号</th><th>名称</th><th>版本状态</th><th>条款数</th><th>领域</th></tr>
+        <tr><td data-to="L12" data-id="std-row" style="cursor:pointer">GB/T 1094.1-2013</td><td>电力变压器 第1部分：结构</td><td><span class="pill p-g">现行</span></td><td>128</td><td>电力设备</td></tr>
+        <tr><td data-to="L12" style="cursor:pointer">DL/T 573-2021</td><td>电力变压器检修导则</td><td><span class="pill p-y">替代标准</span></td><td>96</td><td><span class="pill p-n">待建议确认</span></td></tr>
+      </table>
+    </main>
+    <footer class="bar"><span class="pill p-g">本机（未出境）</span></footer>
+  </div>
+</section>
+
+<!-- L12 标准详情 -->
+<section data-screen="L12">
+  <div class="win">
+    <header class="bar"><span class="back" data-to="L02">‹ 返回</span><b>GB/T 1094.1-2013 · 电力变压器 第1部分</b><button class="btn" data-to="I01">导入标准</button></header>
+    <main class="area">
+      <div class="tabbar"><b>条款</b><span>溯源</span><span>范围适配</span><span>模板</span><span>声明标准</span></div>
+      <table class="grid">
+        <tr><th>条号</th><th>标题</th><th>性质</th><th>章节门控</th></tr>
+        <tr><td>5.4</td><td>温升试验</td><td><span class="pill p-r">必检</span></td><td>第5章</td></tr>
+        <tr><td>7.2</td><td>雷电冲击</td><td><span class="pill p-r">必检</span></td><td>第7章</td></tr>
+        <tr><td>10.1</td><td>油样分析</td><td><span class="pill p-n">可选</span></td><td>—</td></tr>
+      </table>
+    </main>
+    <footer class="bar"><span class="mut sm">variant=page：全屏页级详情，带返回</span></footer>
+  </div>
+</section>
+
+<!-- L13 报告详情 -->
+<section data-screen="L13">
+  <div class="win">
+    <header class="bar"><span class="back" data-back>‹ 返回报告库</span><b>TR-2026-0113 · 油浸式电力变压器</b><button class="btn" data-to="I01" data-id="import-rel-std">导入相关标准</button></header>
+    <main class="area">
+      <div class="tabbar"><b>概览</b><span>会话</span><span>表格</span><span>本体</span></div>
+      <div class="row" style="gap:24px">
+        <div class="card" style="flex:1"><h2>元数据</h2><div class="ln"></div><div class="ln"></div><div class="ln"></div><p class="sm mut">产品/型号/制造商/送检与签发日期/试验环境与日期/容量/电压等级/接线组别/安装场合…</p></div>
+        <div style="flex:1.2">
+          <h2>关联会话（点击直达工作台）</h2>
+          <table class="grid">
+            <tr><th>会话</th><th>时间</th><th>结果</th></tr>
+            <tr><td data-to="R01" data-id="link-session" style="cursor:pointer">S-2026-011</td><td>09-18 14:02</td><td><span class="pill p-r">红 1</span><span class="pill p-y">黄 3</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </main>
+    <footer class="bar"><span class="mut sm">onSessionSelect → activateSession + toast</span></footer>
+  </div>
+</section>
+
+<!-- L04 设置 -->
+<section data-screen="L04">
+  <div class="scrim">
+    <div class="modal">
+      <div class="mh"><b>设置（⌘,）</b><span class="mut">×</span></div>
+      <div class="mb row" style="gap:16px; align-items:flex-start">
+        <div style="flex:1">
+          <h2>LLM 接口（对话 / 结构化抽取）</h2>
+          <input class="field" value="http://127.0.0.1:11434/v1" data-id="baseurl"><div class="row"><button class="btn" data-id="test">测试连接</button><button class="btn gho">加载模型列表…</button><span class="pill p-g">本机（未出境）</span></div>
+          <h2>向量化接口 / 解析通道</h2>
+          <div class="sm mut">MinerU http://127.0.0.1:8401 · Popo http://127.0.0.1:8412；指向非本机时<b>默认拒绝提交</b>，需显式开「允许远端解析服务」。</div>
+        </div>
+        <div style="flex:1">
+          <h2>外部时间戳锚点（RFC 3161）</h2>
+          <input class="field" placeholder="TSA 服务端点（只发摘要，不发正文）" data-id="tsa"><button class="btn" data-id="anchor">锚定链头</button>
+          <h2>密钥</h2>
+          <div class="sm mut">API Key：已配置 · 存储位置：系统钥匙串（钥匙串不可用时明示「明文存储」）。</div>
+        </div>
+      </div>
+      <div class="mf"><button class="btn" data-to="L05" data-id="save-remote">保存为远端接口…</button><button class="btn pri" data-back data-id="save-local">保存</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- L05 出境二次确认 -->
+<section data-screen="L05">
+  <div class="scrim">
+    <div class="modal" style="max-width:640px">
+      <div class="mh"><b>本次保存需确认授权 · 数据出境</b><span class="mut">×</span></div>
+      <div class="mb">
+        <div class="warnbox">目标主机 api.llm.example.com（远端）。报告与标准正文将作为请求体离开本机，包括：报告编号与产品/型号、制造厂与送检签发日期、章节正文、检测项与实测值、标准条款原文。</div>
+        <p class="sm mut">依据 ISO/IEC 17025 §7.1 与 CMA 要求，出境前请确认所在机构已授权该地址处理这些数据。确认记录存于本机 settings.egressAck；主机集合变化后需重新确认。启动时对存量配置也会补提示一次。</p>
+      </div>
+      <div class="mf"><button class="btn" data-to="X05" data-id="egress-cancel">取消（仍可继续使用）</button><button class="btn pri" data-to="L04" data-id="egress-ok">确认并保存</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- S01 会话历史 -->
+<section data-screen="S01">
+  <div class="scrim">
+    <div class="modal">
+      <div class="mh"><b>会话历史 · 切换 / 恢复 / 删除持久化会话</b><span class="mut">×</span></div>
+      <div class="mb">
+        <table class="grid" data-id="session-list">
+          <tr><th>会话</th><th>时间</th><th>状态</th><th>操作</th></tr>
+          <tr><td>S-2026-011 TR-2026-0113 × 2标准</td><td>09-18</td><td><span class="pill p-y">已中断 · 有检查点</span></td><td><button class="btn" style="padding:2px 10px" data-to="R01" data-id="resume">恢复</button> <button class="btn dan" style="padding:2px 10px" data-id="delete">删除会话</button></td></tr>
+          <tr><td>S-2026-009</td><td>09-02</td><td><span class="pill p-g">已完成</span></td><td><button class="btn" style="padding:2px 10px" data-to="R01">恢复</button></td></tr>
+        </table>
+        <p class="sm mut">空态「暂无持久化会话」；恢复缺模型设置 onNeedSettings → 打开设置；「已恢复会话」toast。</p>
+        <div class="audit">✅ 发现 6 收回：撤销本已存在——软删除 + 10s toast 撤销，顶栏与历史面板两处入口一致。</div>
+      </div>
+      <div class="mf"><button class="btn" data-to="L04">前往设置</button><button class="btn" data-back>关闭</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- X01 预检门禁拦截 -->
+<section data-screen="X01">
+  <div class="scrim">
+    <div class="modal" style="max-width:680px">
+      <div class="mh"><b>预检门禁 · 阻断对齐</b><span class="pill p-r">拦截</span></div>
+      <div class="mb">
+        <table class="grid">
+          <tr><th>规则</th><th>结果</th><th>说明</th></tr>
+          <tr><td>timeliness 标准时效性校验</td><td class="dotr">✗</td><td>DL/T 573-2021 已被替代</td></tr>
+          <tr><td>consistency 逻辑一致性校验</td><td class="dotr">✗</td><td>条款 7.2 引用缺失</td></tr>
+          <tr><td>rounding 数值修约校验</td><td class="dotg">✓</td><td>—</td></tr>
+          <tr><td>delta / cross_indicator 差值/交叉</td><td class="dotg">✓</td><td>—</td></tr>
+        </table>
+      </div>
+      <div class="mf"><button class="btn" data-to="I01" data-id="recheck">重新预检</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- X02 接口未配置 / 远端被拒 -->
+<section data-screen="X02">
+  <div class="scrim">
+    <div class="modal" style="max-width:620px">
+      <div class="mh"><b>无法继续：接口未配置</b><span class="mut">×</span></div>
+      <div class="mb">
+        <div class="warnbox">状态栏示例：「未配置 LLM（点击设置）」；或解析服务指向远端且未开「允许远端解析服务」——默认拒绝提交 PDF。</div>
+        <p class="sm mut">触发点：导入弹窗 / 发起对齐 / 会话恢复（onNeedSettings 三处一致，直达设置）。</p>
+      </div>
+      <div class="mf"><button class="btn pri" data-to="L04" data-id="goto-settings">点击设置</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- X03 对齐已取消/中断 -->
+<section data-screen="X03">
+  <div class="win">
+    <header class="bar"><span class="logo">TL</span><b>TraceLink</b><span class="pill p-y">已中断</span></header>
+    <main class="area">
+      <h1>对齐已取消 · 任务已取消，可从断点续跑</h1>
+      <div class="card" style="max-width:620px">
+        <ul class="pl">
+          <li>有检查点 → 续跑；无检查点 → 重跑（useSessionResume）</li>
+          <li>续跑缺设置 → 自动打开设置（onNeedSettings）</li>
+        </ul>
+        <div class="row" style="margin-top:10px; gap:10px">
+          <button class="btn pri" data-to="A03" data-id="resume-run">断点续跑</button>
+          <button class="btn" data-to="R01">放弃，看已完成部分</button>
+        </div>
+      </div>
+    </main>
+    <footer class="bar"><span class="mut sm">「恢复中…」按钮态；resumingId 防重复触发</span></footer>
+  </div>
+</section>
+
+<!-- X04 导出失败 -->
+<section data-screen="X04">
+  <div class="scrim">
+    <div class="modal" style="max-width:600px">
+      <div class="mh"><b>导出失败</b><span class="mut">×</span></div>
+      <div class="mb"><div class="warnbox">生成失败：（error 原文）／保存失败：（error 原文）</div>
+      <p class="sm mut">✅ 发现 5 已修复：常见成因归因（磁盘/权限）+ 重试按钮；保存失败 toast 同步归因。</p></div>
+      <div class="mf"><button class="btn pri" data-to="V01" data-id="retry">回预览重试</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- X05 出境确认取消·常驻提示 -->
+<section data-screen="X05">
+  <div class="win">
+    <header class="bar"><span class="logo">TL</span><b>TraceLink</b><span class="mut sm">取消不阻断使用，只是不记录确认</span></header>
+    <main class="area">
+      <h1>可继续使用（未记录出境确认）</h1>
+      <div class="card" style="max-width:620px">
+        <ul class="pl">
+          <li>状态栏<b>持续显示远端主机</b>：api.llm.example.com</li>
+          <li>下次启动仍会提示 —— 审计 ⚠ 每日重复打断，确认疲劳风险</li>
+        </ul>
+      </div>
+      <div class="row" style="margin-top:12px; gap:10px">
+        <button class="btn pri" data-to="R01">回工作台（当前行为）</button>
+        <button class="btn" data-to="L04">改回本机地址</button>
+      </div>
+    </main>
+    <footer class="bar"><span class="pill p-r">远端 api.llm.example.com</span><span class="mut sm">常驻 · 直至改本机或完成确认</span></footer>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Rust 格式化配置（P0 安全网）
+# 运行：cargo fmt（格式化）/ cargo fmt --check（CI 门禁）
+tab_spaces = 4
+max_width = 100
+use_small_heuristics = "Max"
